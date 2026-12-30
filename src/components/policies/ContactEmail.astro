@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '@/config/site';
+import type { Locale } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { contactEmail } = siteConfig;
+const isExample = contactEmail.toLowerCase().endsWith('@example.com');
+---
+
+<p>
+  <strong>Email:</strong> <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+  {isExample && (
+    <span>
+      {locale === 'vi'
+        ? 'Đây chỉ là địa chỉ minh họa cho bản thử nghiệm. Vui lòng không gửi thư đến địa chỉ này.'
+        : 'This is an example address for the demo. Please don’t send messages to it.'}
+    </span>
+  )}
+</p>
+
+<style>
+  span {
+    display: block;
+    font-size: 0.95em;
+    color: var(--ink-muted);
+    margin-top: 0.35em;
+  }
+</style>

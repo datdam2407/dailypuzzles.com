@@ -1,0 +1,69 @@
+---
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="en"
+  slug="terms"
+  title="Terms of use for playing and printing puzzles"
+  description="Read the rules for sharing and printing puzzles at home, in class or in a care setting, plus how we handle copyright, saved games and changes to the site."
+  heading="Terms of use"
+  intro={`${siteConfig.brandName} is free to use. You may play online and print puzzles for personal, family, classroom and caregiver use on a non-commercial basis. These terms explain what that permission covers.`}
+>
+  <h2>What you can print and share</h2>
+  <p>
+    Print a crossword for yourself, a set of worksheets for your class or a large-print puzzle for
+    someone you care for. You may make enough paper copies for everyone taking part in that activity.
+    Please keep the source and any copyright notices on the page.
+  </p>
+  <p>
+    To share a puzzle more widely, send a link to its page. For example, a teacher can hand out copies in
+    class and send a link home rather than posting a file of the puzzles online.
+  </p>
+
+  <h2>Original work and permissions</h2>
+  <p>
+    The site’s original code, text, artwork, handcrafted crossword clues and puzzle arrangements belong
+    to their respective authors or rights holders. These terms don’t grant ownership of the materials or
+    claim exclusive rights over common words, facts or the rules of a puzzle.
+  </p>
+  <ul>
+    <li>Don’t use automated tools to scrape puzzles, extract answer lists or copy the collection.</li>
+    <li>
+      Don’t republish, redistribute or use the content commercially without permission, except where the
+      law allows.
+    </li>
+    <li>Don’t interfere with other people’s access or disrupt the operation of the site.</li>
+  </ul>
+  <p>
+    For other uses or a copyright concern, <a href="/contact/">contact us</a> with the page address and a
+    description of the material.
+  </p>
+
+  <h2>Saved games and availability</h2>
+  <p>
+    Your progress is stored in your browser. Clearing site data, switching devices or using private
+    browsing can leave you without your saves. If you want to keep a copy, export it from
+    <a href="/progress/">My progress</a>. Our <a href="/privacy-policy/">privacy policy</a> explains how
+    local data works.
+  </p>
+  <p>
+    We provide the puzzles as they are, without warranties to the extent permitted by law. We can’t
+    guarantee uninterrupted access, error-free clues or the recovery of lost progress. These terms don’t
+    limit rights you have under law that can’t be waived.
+  </p>
+
+  <h2>Learning and recreation</h2>
+  <p>
+    Puzzles and scores are for education and enjoyment. They don’t diagnose a condition, measure
+    cognitive health or replace advice or treatment from a qualified health professional.
+  </p>
+
+  <h2>Changes to these terms</h2>
+  <p>
+    We may revise individual puzzles, add or retire features and update these terms. We’ll publish
+    revisions here and change the date at the top. Check the current terms before using materials in a
+    new way.
+  </p>
+</PolicyPage>

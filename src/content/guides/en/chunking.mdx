@@ -1,0 +1,61 @@
+---
+slug: chunking
+locale: en
+title: 'How to Use Chunking to Remember Numbers and Lists'
+description: 'Learn how to split digits, shopping lists and routes into memorable groups. Try a short recall exercise, then check which boundaries worked for you.'
+updatedAt: '2026-12-28'
+h1: How to remember more by grouping things together
+tldr: 'Chunking means treating several details as one familiar unit. Start with a short string, find a natural break and give each group a rhythm or name. The real test is whether you can recover every detail when the original is out of sight.'
+readingTimeMin: 4
+embeddedPracticeId: chunking-demo-lab
+relatedGameSlugs: [number-memory, sequence-memory, visual-memory]
+faqs:
+  - question: 'How many items should I put in each group?'
+    answer: 'Start with pairs. Try three or four items if they form a familiar unit, like a year. If you remember the label but lose the details, split that group again.'
+  - question: 'Do all the groups need to be the same size?'
+    answer: 'No. A steady beat can help with an unfamiliar number, but a recognizable section is often worth keeping intact. A two-digit group beside a four-digit year is fine.'
+  - question: 'What if I remember the groups in the wrong order?'
+    answer: 'Give the groups a route. Put the first at your front door, the next in the hallway and the last in the kitchen. Walk through those places in order when you recall them.'
+  - question: 'Can I use chunking for unfamiliar words?'
+    answer: 'Try dividing one long word into pronounceable parts and saying them together. Then write the whole word without looking. Check the spelling where the parts meet.'
+---
+
+import Chunking from '@/components/games/Chunking.svelte';
+
+Imagine someone reads out a parcel code while your hands are full. You have a few seconds to keep **73199422** in mind before you can put the box down. What would you repeat to yourself?
+
+One way to say it is **73 · 1994 · 22**. If 1994 looks like a year to you, that middle stretch already has a name. If it doesn’t, try **73 · 19 · 94 · 22**. The same eight digits now have four even beats.
+
+## Find a break you can hear
+
+Read **480063** one digit at a time. Now try “four-eight, double zero, six-three.” Cover the line and write the code down. Compare the two versions from left to right, including both zeros.
+
+A useful chunk has two properties. You can call it to mind as one thing, and you can expand it back into its original parts. “Some zeros in the middle” may feel familiar, but it doesn’t tell you how many zeros to write.
+
+<Chunking locale="en" client:visible />
+
+## Run a small comparison
+
+Use a new number for each attempt so you aren’t simply remembering the last answer. Keep the length and the time you spend looking about the same.
+
+1. For the first number, use your usual approach. Look away and enter what you remember.
+2. For the second, choose your breaks before you start repeating it. Pause briefly at each break.
+3. After each attempt, note where the first mismatch occurred. Was it inside a group or between groups?
+
+Try another pair of numbers, this time grouping the first one. A couple of attempts won’t establish a rule, but they can give you a specific change to test next.
+
+## Match the fix to the mistake
+
+Suppose the target was **32 · 56 · 81**. If you wrote **32 · 65 · 81**, the middle pair flipped. Try naming that pair as “fifty-six” rather than saying the two digits separately.
+
+If you wrote **32 · 81 · 56**, each pair survived but the last two traded places. Keep the pairs. Change the melody instead: start low, lift your voice in the middle and drop it on the last pair. Now the sound carries a little information about position.
+
+## Take the idea beyond numbers
+
+**A shopping list.** Say you need oats, lemons, yogurt, rice, apples and milk. Picture three stops in the shop: produce for lemons and apples, the fridge for yogurt and milk, and a dry goods shelf for oats and rice. Walk through the stops in your head. Can you name two items at each one?
+
+**A route on a grid.** For a path that crosses the top row and turns down the right edge, try “across, then down.” Keep the starting corner in the phrase if you tend to reverse the path. If the route skips a square, say “jump” at that point.
+
+**A still pattern.** Three filled corners can become “all corners except bottom left.” Here the exception belongs in the group’s name. Leave it out and you’ll reconstruct a perfectly neat shape with one mark too many.
+
+Choose one use for today. A short code, a few errands or the next pattern you see is enough. After you try it, check the original before deciding which break to keep.

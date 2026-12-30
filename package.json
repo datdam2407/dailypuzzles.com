@@ -1,0 +1,41 @@
+{
+  "name": "puzzlelab-demo",
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "audit:seo": "node scripts/seo-audit.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "cheerio": "^1.2.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

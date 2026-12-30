@@ -1,0 +1,96 @@
+---
+import FutureAds from '@/components/policies/FutureAds.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import StorageTable from '@/components/policies/StorageTable.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="vi"
+  slug="cookie-policy"
+  title="Chính sách cookie và cách quản lý bộ nhớ trình duyệt"
+  description="Xem sáu mục dữ liệu dùng để lưu câu đố, điểm và tùy chọn của bạn. Tìm hiểu cách xóa dữ liệu trang hoặc chặn cookie trên Chrome, Safari, Edge và Firefox."
+  heading="Chính sách cookie"
+  intro={`${siteConfig.brandName} lưu tiến trình trong bộ nhớ cục bộ của trình duyệt, không dùng cookie để lưu trò chơi. Cookie có thể được gửi kèm yêu cầu tải trang. Còn dữ liệu cục bộ không tự gửi đi. Chúng tôi không gửi các bảng bạn đã lưu ra khỏi trình duyệt.`}
+>
+  <h2>Các mục đang lưu trong trình duyệt</h2>
+  <p>
+    Mỗi mục dữ liệu trong bộ nhớ cục bộ (<code>localStorage</code>) có một tên riêng, gọi là khóa. Tùy
+    những tính năng đã dùng, bạn có thể chỉ thấy một số khóa trong bảng dưới đây.
+  </p>
+  <StorageTable locale="vi" />
+  <p>
+    Các mục này không có ngày hết hạn cố định. Những con số trong bảng là giới hạn về số bản ghi, không
+    phải số ngày trước khi dữ liệu bị xóa. Khi đạt giới hạn, bản ghi mới thay cho bản cũ nhất. Bảng đố và
+    tùy chọn có thể còn lại cho đến khi bạn thay đổi, xóa đi hoặc trình duyệt tự dọn dẹp.
+  </p>
+
+  <h2>Cách xóa hoặc chặn lưu dữ liệu</h2>
+  <p>
+    Nếu muốn giữ một bản sao, hãy vào trang <a href="/vi/progress/">Tiến trình</a> để xuất dữ liệu trước
+    khi xóa. Để xóa cả tùy chọn giao diện và âm thanh, hãy xóa dữ liệu của trang trong trình duyệt. Nếu
+    chỉ xóa cookie, dữ liệu cục bộ có thể vẫn còn.
+  </p>
+  <p>
+    Hướng dẫn sau dành cho máy tính. Tên mục có thể khác nhau tùy phiên bản. Nếu chỉ muốn chặn một trang,
+    hãy thêm ngoại lệ cho trang đó thay vì đổi cài đặt chung nếu trình duyệt cho phép.
+  </p>
+  <ul>
+    <li>
+      <strong>Chrome:</strong> Vào Cài đặt → Quyền riêng tư và bảo mật → Cài đặt trang web → Chế độ cài
+      đặt nội dung bổ sung → Dữ liệu trang web trên thiết bị. Chọn không cho phép lưu dữ liệu hoặc thêm
+      địa chỉ trang vào danh sách chặn.
+    </li>
+    <li>
+      <strong>Safari trên máy Mac:</strong> Vào Safari → Cài đặt → Quyền riêng tư → Quản lý dữ liệu trang
+      web để xóa dữ liệu của một trang. Để tắt cookie trên mọi trang, vào Nâng cao và chọn Chặn tất cả
+      cookie.
+    </li>
+    <li>
+      <strong>Edge:</strong> Tìm “cookie” trong Cài đặt. Mở phần quản lý cookie, thêm địa chỉ trang vào
+      danh sách chặn hoặc tắt tùy chọn cho phép các trang lưu và đọc dữ liệu cookie.
+    </li>
+    <li>
+      <strong>Firefox:</strong> Vào Cài đặt → Riêng tư và bảo mật → Cookie và dữ liệu trang web → Quản lý
+      ngoại lệ. Nhập địa chỉ trang, chọn Chặn rồi lưu thay đổi.
+    </li>
+  </ul>
+  <p>
+    Chỉ chặn cookie của bên thứ ba sẽ không ngăn trang này lưu tiến trình. Nếu chặn mọi dữ liệu trang
+    web, bạn có thể mất tiến trình và các tùy chọn khi rời trang. Một số trang khác cũng có thể không
+    hoạt động như bình thường.
+  </p>
+
+  <h2>Cookie có thể được dùng trong tương lai</h2>
+  <p>
+    Hiện cả hai dịch vụ dưới đây đều chưa được sử dụng. Nếu bổ sung dịch vụ, chúng tôi sẽ nêu rõ nhà cung
+    cấp, thời gian lưu và các lựa chọn tại đây, đồng thời xin phép bạn trước khi bật dịch vụ nếu pháp
+    luật yêu cầu.
+  </p>
+  <table>
+    <caption class="sr-only">Dịch vụ có thể bổ sung sau này, hiện chưa hoạt động</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dịch vụ tùy chọn</th>
+        <th scope="col">Mục đích dự kiến</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Thống kê tôn trọng quyền riêng tư</th>
+        <td>Cookie tùy chọn có thể giúp tổng hợp lượt xem trang mà không ghi lại đáp án của bạn.</td>
+      </tr>
+      <tr>
+        <th scope="row">Quảng cáo của bên thứ ba</th>
+        <td>
+          Cookie của Google DoubleClick hoặc AdSense có thể giúp đo lượt xem và cá nhân hóa quảng cáo.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <FutureAds locale="vi" />
+  <p>
+    Để biết thêm về dữ liệu và quyền của bạn, hãy xem{' '}
+    <a href="/vi/privacy-policy/">chính sách quyền riêng tư</a>.
+  </p>
+</PolicyPage>

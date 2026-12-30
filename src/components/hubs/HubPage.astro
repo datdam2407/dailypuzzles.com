@@ -1,0 +1,268 @@
+---
+import { hubs, homeLabels, categories } from '@/lib/i18n/hubs';
+import { COMMON_UI, getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+import { catalog, puzzleFolder, type Hub } from '@/lib/seo/routes';
+import { buildBreadcrumbSchema, buildWebsiteSchema } from '@/lib/seo/schema';
+import { siteConfig } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Highlights from './Highlights.astro';
+import PuzzleDirectory from './PuzzleDirectory.astro';
+import GameCard from '../ui/GameCard.astro';
+import GameIcon from '../ui/GameIcon.astro';
+import GuideCard from '../ui/GuideCard.astro';
+import Icon from '../Icon.astro';
+import Breadcrumbs from '../seo/Breadcrumbs.astro';
+interface Props {
+  hub: Hub;
+  locale: Locale;
+}
+const { hub, locale } = Astro.props;
+const home = hub === 'home',
+  vi = locale === 'vi';
+const copy = hubs[locale][hub],
+  labels = homeLabels[locale],
+  ui = COMMON_UI[locale];
+const path = (slug: string) => getLocalizedPath(slug, locale);
+const canonicalPath = path(home ? '/' : hub);
+const origin = siteConfig.siteUrl;
+const crumbs: Array<{ name: string; url: string }> = [{ name: ui.home, url: origin + path('/') }];
+if (hub !== 'home') crumbs.push({ name: ui.nav[hub], url: origin + canonicalPath });
+const { games, guides } = await catalog(locale);
+const schemes = [
+  buildBreadcrumbSchema(crumbs),
+  ...(home
+    ? [buildWebsiteSchema({ name: siteConfig.brandName, url: origin + canonicalPath, locale })]
+    : []),
+];
+const catalogItems = games.filter(({ data }) => {
+  if (hub === 'puzzles') return true;
+  if (hub === 'kids') return data.badges.includes('kid-friendly');
+  if (hub === 'memory') return data.category === 'memory';
+  return puzzleFolder(data) === hub;
+});
+if (hub === 'kids') {
+  const picks = ['word-search', 'sudoku', 'trivia-quiz', 'jigsaw-sudoku'];
+  const rank = (slug: string) => (picks.includes(slug) ? picks.indexOf(slug) : picks.length);
+  catalogItems.sort((a, b) => rank(a.data.slug) - rank(b.data.slug));
+}
+const kinds = (['crossword', 'sudoku', 'word', 'trivia', 'memory', 'cipher'] as const).filter((kind) =>
+  games.some((g) => g.data.category === kind),
+);
+const icons = {
+  crossword: 'quick',
+  sudoku: 'sudoku',
+  word: 'word-search',
+  trivia: 'trivia-quiz',
+  memory: 'number-memory',
+  cipher: 'code-cracker',
+};
+const destinations = {
+  crossword: 'crosswords',
+  sudoku: 'puzzles/#sudoku',
+  word: 'puzzles/#word',
+  trivia: 'puzzles/#trivia',
+  memory: 'memory',
+  cipher: 'puzzles/#cipher',
+};
+---
+
+<BaseLayout title={copy.title} description={copy.description} {locale} {canonicalPath} schemas={schemes}>
+  {home ? (
+    <>
+      <Hero {locale} />
+      <Highlights {locale} {games} />
+      <section class="section-gap" aria-labelledby="categories">
+        <h2 id="categories" class="section-heading">
+          {labels.browse}
+        </h2>
+        <div class="browse">
+          {kinds.map((kind) => (
+            <a class="frame" href={path(destinations[kind])}>
+              <GameIcon slug={icons[kind]} size={45} />
+              <strong>{categories[locale][kind]}</strong>
+              <Icon name="chevron" size={18} />
+            </a>
+          ))}
+          <a class="frame" href={path('kids')}>
+            <GameIcon slug="kids" size={45} />
+            <strong>{vi ? 'Dành cho trẻ em' : 'For kids'}</strong>
+            <Icon name="chevron" size={18} />
+          </a>
+        </div>
+      </section>
+      <PuzzleDirectory {games} {locale} />
+      <section class="section-gap guides" aria-labelledby="learn">
+        <div class="section-heading">
+          <h2 id="learn">{vi ? 'Mẹo ghi nhớ' : 'Memory guides'}</h2>
+          <a class="text-link" href={path('guides')}>
+            {vi ? 'Xem hướng dẫn' : 'All guides'}
+            <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <div class="catalog-grid">
+          {guides.slice(0, 3).map((guide) => (
+            <GuideCard {guide} />
+          ))}
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <Breadcrumbs items={crumbs} {locale} />
+      <div class="hub-intro">
+        <h1>{copy.heading}</h1>
+        <p>{copy.intro}</p>
+      </div>
+      {hub === 'guides' ? (
+        <div class="catalog-grid">
+          {guides.map((guide) => (
+            <GuideCard {guide} />
+          ))}
+        </div>
+      ) : (
+        <section class="catalog" aria-label={copy.heading}>
+          {hub === 'puzzles' && (
+            <nav class="filters" aria-label={labels.browse}>
+              <a id="all" href="#all">
+                {ui.all} <span>{catalogItems.length}</span>
+              </a>
+              {kinds.map((kind) => (
+                <a id={kind} href={`#${kind}`}>
+                  {categories[locale][kind]}{' '}
+                  <span>{catalogItems.filter((entry) => entry.data.category === kind).length}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+          <div class="catalog-grid">
+            {catalogItems.map((game) => (
+              <GameCard {game} kids={hub === 'kids'} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )}
+</BaseLayout>
+<style>
+  .hub-intro {
+    margin-block: 20px 35px;
+    max-width: 760px;
+  }
+  .hub-intro p {
+    margin-top: 14px;
+    max-width: 62ch;
+    color: var(--ink-secondary);
+    font-size: 1.13rem;
+  }
+  .browse {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 21px;
+  }
+  .browse a:last-child:nth-child(3n + 1) {
+    grid-column: 1/-1;
+  }
+  @media (max-width: 970px) {
+    .browse a:last-child:nth-child(odd) {
+      grid-column: 1/-1;
+    }
+  }
+  .browse a {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-height: 88px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 1.07rem;
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+  .browse a:hover {
+    box-shadow: 0 6px 14px #0f172a14;
+    transform: translateY(-2px);
+    color: var(--accent);
+  }
+  .browse a :global(svg:last-child) {
+    margin-left: auto;
+    flex: none;
+  }
+  .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0 28px;
+  }
+  .filters a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    min-width: 44px;
+    padding: 8px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    scroll-margin-top: 3rem;
+  }
+  .filters a span {
+    font-size: 0.8rem;
+    min-width: 1.2em;
+    text-align: center;
+  }
+  .filters a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .filters a:target,
+  .filters:not(:has(a:target)) #all {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  /* A native hash filter works with no JavaScript, including Back and Forward. */
+  .catalog:has(#crossword:target) :global([data-category]:not([data-category='crossword'])),
+  .catalog:has(#sudoku:target) :global([data-category]:not([data-category='sudoku'])),
+  .catalog:has(#word:target) :global([data-category]:not([data-category='word'])),
+  .catalog:has(#trivia:target) :global([data-category]:not([data-category='trivia'])),
+  .catalog:has(#memory:target) :global([data-category]:not([data-category='memory'])),
+  .catalog:has(#cipher:target) :global([data-category]:not([data-category='cipher'])) {
+    display: none;
+  }
+  @media (max-width: 970px) {
+    .browse {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .browse {
+      gap: 12px;
+    }
+    .browse a {
+      gap: 9px;
+      flex-direction: column;
+      text-align: center;
+      padding: 18px 9px;
+      font-size: 1rem;
+    }
+    .browse a :global(svg:last-child) {
+      display: none;
+    }
+    .filters {
+      gap: 8px;
+    }
+    .filters a {
+      font-size: 0.89rem;
+      padding: 8px 13px;
+    }
+    .hub-intro {
+      margin-block: 15px 24px;
+    }
+  }
+</style>

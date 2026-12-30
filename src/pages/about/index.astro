@@ -1,0 +1,48 @@
+---
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="en"
+  slug="about"
+  title="About our free puzzles for players of all ages"
+  description="Find out how we write crossword clues, generate logic puzzles in your browser and make room for families, classrooms and players who prefer a slower pace."
+  heading={`About ${siteConfig.brandName}`}
+  intro="Our goal is to give people of every age a quiet place to solve a puzzle, alone or together. Every puzzle is free to play in your browser, with no sign-up."
+>
+  <h2>A puzzle to share</h2>
+  <p>
+    One person reads a clue aloud. Another spots a crossing letter that changes everyone’s guess. That
+    little conversation is one reason we make <a href="/crosswords/">crosswords</a> in both English and
+    Vietnamese. You can play on a screen or print a puzzle for the kitchen table or classroom.
+  </p>
+  <p>
+    Looking for a starting point? Try a <a href="/kids/">puzzle for kids</a> and take turns explaining
+    why a word fits. If numbers or patterns are more your thing, explore the
+    <a href="/puzzles/">logic puzzles</a>.
+  </p>
+
+  <h2>How we make the puzzles</h2>
+  <p>
+    We write crossword clues by hand, paying attention to the way a word is used in each language. If two
+    answers seem equally good, <a href="/contact/">tell us the clue and the letters you have</a>. A
+    single crossing can make the difference between a fair clue and a frustrating one.
+  </p>
+  <p>
+    For generated puzzles, the browser builds the board locally using a starting value called a seed. The
+    same seed, rules and settings produce the same board. That means two people can work through the same
+    daily puzzle without sending each other their answers.
+  </p>
+
+  <h2>Play at your own pace</h2>
+  <p>
+    Our design draws on the Web Content Accessibility Guidelines (WCAG). Large text makes clues easier to
+    read, and Relaxed Mode lets you take your time where available. See our
+    <a href="/accessibility/">accessibility guide</a> for controls and limitations.
+  </p>
+  <p>
+    These puzzles are for recreation and learning. A score tells you how that round went. It isn’t a
+    measure of intelligence, a medical assessment or a treatment.
+  </p>
+</PolicyPage>

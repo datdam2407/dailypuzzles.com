@@ -1,0 +1,58 @@
+---
+slug: killer-sudoku
+locale: en
+hub: puzzles
+order: 7
+title: 'Daily Killer Sudoku 9×9 with Cage Sum Helper | {brand}'
+description: 'Play free Killer Sudoku online or print a 9×9 grid. Check cage combinations, take notes and use the 45 rule to solve a puzzle with no starting digits.'
+updatedAt: '2026-12-28'
+shortName: Killer Sudoku
+h1: Daily Killer Sudoku 9×9
+tldr: 'Use the digits 1 to 9 once each in every row, column and 3×3 box. The digits inside each dashed outline must also add up to its corner number without repeating.'
+summary: 'Combine Sudoku logic with addition to solve the sums inside the dashed cages.'
+category: sudoku
+badges: [daily, no-time-limit, printable]
+estimatedMinutes: 25
+difficultyLabel: Easy to hard
+howToSteps:
+  - 'Choose Daily for today’s grid or Unlimited to practice. Easy starts with a few digits. On Medium and Hard, the sums are your only clues.'
+  - 'Follow a dashed line all the way around a group of cells. This group is a cage. Count its cells and read the small total in the corner.'
+  - 'Select a cell and open Cage Sum Helper to see sets of digits that fit the total. Compare them with the digits in nearby rows, columns and boxes.'
+  - 'Use Notes to mark possibilities in a blank cell. Turn Notes off to enter a digit. Choose Check to spot mistakes or Hint to reveal one cell.'
+shortcuts:
+  - key: '← ↑ ↓ →'
+    action: Move to a neighboring cell
+  - key: '1–9'
+    action: Enter a digit or toggle a note
+  - key: N
+    action: Turn Notes on or off
+  - key: Backspace / Delete
+    action: Clear the selected entry
+  - key: Ctrl/Cmd + Z
+    action: Undo a move
+  - key: Ctrl/Cmd + Shift + Z
+    action: Redo a move
+strategyTips: 'Look for a pair that adds up to 3 or 17. The first must contain 1 and 2, the second 8 and 9. If both cells of the pair sit in one box, cross those two digits off your notes everywhere else in that box. You can do this before you know which digit goes where.'
+faqs:
+  - question: 'Can a cage cross a thick box border?'
+    answer: 'Yes. Follow the dashed outline even if it passes into the next box. The same digit cannot appear twice in a cage, even in different rows, columns and boxes.'
+  - question: 'Why does the helper show a pair I cannot place?'
+    answer: 'It checks the sum and the digits already in the cage. It leaves the order and the clues outside the cage for you to work out.'
+  - question: 'Is there only one solution without starting digits?'
+    answer: 'Yes. Every board has one solution. Hard usually has larger cages than Medium, so expect to compare more combinations before placing a digit.'
+  - question: 'Can I solve on paper?'
+    answer: 'Yes. Choose Print puzzle and check that the dashed lines and corner totals are visible in the preview. Leave room beside the grid for possible combinations.'
+relatedSlugs: [sudoku, jigsaw-sudoku, mini-sudoku]
+---
+
+## Splitting 10 between two cells
+
+Picture two neighboring cells in a row. Their cage total is **10**. The pairs are 1 and 9, 2 and 8, 3 and 7, or 4 and 6. Two 5s would give the right total but break the cage rule.
+
+The row already contains 1, 2 and 3. Only 4 and 6 remain possible. Now look down the left cell’s column. If it contains a 4, put 6 on the left and 4 on the right.
+
+## Finding a digit with the 45 rule
+
+Every box contains 1 through 9, which add up to **45**. Suppose four complete cages cover eight cells of a box. Their totals are 3, 7, 12 and 17. Together they make 39, leaving **45 − 39 = 6** for the ninth cell.
+
+That cell belongs to a cage extending outside the box. If the cage has two cells and totals 14, its other cell must be 8.

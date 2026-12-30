@@ -1,0 +1,94 @@
+---
+import FutureAds from '@/components/policies/FutureAds.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import StorageTable from '@/components/policies/StorageTable.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="en"
+  slug="cookie-policy"
+  title="Cookie policy: local storage and browser settings"
+  description="Check the six local storage entries used for puzzles, scores and preferences. Learn to remove site data or block cookies in Chrome, Safari, Edge and Firefox."
+  heading="Cookie policy"
+  intro={`${siteConfig.brandName} saves progress with your browser’s local storage, not cookies. A cookie can travel with a page request. Local storage stays in the browser unless a site reads and sends it. We don’t send your puzzle saves.`}
+>
+  <h2>Local storage in use today</h2>
+  <p>
+    Each entry has a name, called a key. You may see only some of these <code>localStorage</code> keys,
+    depending on which features you’ve used.
+  </p>
+  <StorageTable locale="en" />
+  <p>
+    These entries have no fixed expiry date. The limits above count records, not days until deletion. New
+    records replace the oldest ones at the limit. Saves and preferences can stay until changed, cleared
+    or removed by the browser.
+  </p>
+
+  <h2>Clear or block storage</h2>
+  <p>
+    On <a href="/progress/">My progress</a>, export a copy before erasing your progress if you want to
+    keep it. To clear everything, including display and sound settings, remove this site’s data in your
+    browser. Clearing cookies alone may leave local storage intact.
+  </p>
+  <p>
+    These are desktop settings. Names vary by version. To block storage on just one site, choose a site
+    exception instead of changing the default, if your browser offers that option.
+  </p>
+  <ul>
+    <li>
+      <strong>Chrome:</strong> In Settings, open Privacy and security → Site settings → Additional
+      content settings → On-device site data. Choose not to allow sites to save data or add a site to the
+      blocked list.
+    </li>
+    <li>
+      <strong>Safari on Mac:</strong> In Safari → Settings → Privacy, use Manage Website Data to remove a
+      site. To disable cookies for all sites, open Advanced and select Block all cookies.
+    </li>
+    <li>
+      <strong>Edge:</strong> Search Settings for “cookies”. Open the cookie controls and add this site to
+      the block list or turn off the option that allows sites to save and read cookie data.
+    </li>
+    <li>
+      <strong>Firefox:</strong> Open Settings → Privacy &amp; Security → Cookies and Site Data → Manage
+      Exceptions. Enter the site address, select Block and save your changes.
+    </li>
+  </ul>
+  <p>
+    Blocking third-party cookies alone won’t stop this site’s local saves. If you block all site data,
+    your progress and preferences may disappear when you leave. Other sites may also stop working as
+    expected.
+  </p>
+
+  <h2>Possible future cookies</h2>
+  <p>
+    Neither of these services is active today. If introduced, we would describe the providers, storage
+    periods and choices here and seek consent where required before enabling them.
+  </p>
+  <table>
+    <caption class="sr-only">Possible future services, not currently active</caption>
+    <thead>
+      <tr>
+        <th scope="col">Optional service</th>
+        <th scope="col">Possible use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Privacy-respecting analytics</th>
+        <td>
+          Optional cookies could help count page visits in aggregate, without recording your answers.
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Third-party advertising</th>
+        <td>Google DoubleClick or AdSense cookies could help measure ad views and tailor ads.</td>
+      </tr>
+    </tbody>
+  </table>
+  <FutureAds locale="en" />
+  <p>
+    For information about your other data and rights, read the{' '}
+    <a href="/privacy-policy/">privacy policy</a>.
+  </p>
+</PolicyPage>

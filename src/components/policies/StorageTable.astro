@@ -1,0 +1,85 @@
+---
+import type { Locale } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const vi = locale === 'vi';
+const records = [
+  {
+    key: 'pm_v1_streak',
+    en: 'Up to 365 active dates, used to count consecutive days of play.',
+    vi: 'Tối đa 365 ngày có chơi để tính chuỗi ngày liên tiếp.',
+  },
+  {
+    key: 'pm_v1_stats',
+    en: 'Game statistics, including the weekly trophy and up to 20 recent results per game.',
+    vi: 'Thống kê trò chơi, cúp thử thách tuần và tối đa 20 kết quả gần nhất của mỗi trò.',
+  },
+  {
+    key: 'pm_v1_saves',
+    en: 'Unfinished crossword editions and timers, numbered word grids, Sudoku entries and pencil notes.',
+    vi: 'Đề ô chữ đang chơi và thời gian giải, ô chữ đánh số, các số đã điền và ghi chú Sudoku.',
+  },
+  {
+    key: 'pm_v1_daily_history',
+    en: 'Up to 180 daily results to review past challenges.',
+    vi: 'Tối đa 180 kết quả để bạn xem lại các thử thách hằng ngày.',
+  },
+  {
+    key: 'pm_v1_senior_mode',
+    en: 'Your large text and relaxed play setting.',
+    vi: 'Tùy chọn chữ lớn và chế độ chơi Thư giãn.',
+  },
+  {
+    key: 'pm_v1_muted',
+    en: 'Whether you turned game sounds off.',
+    vi: 'Lựa chọn bật hoặc tắt âm thanh trong trò chơi.',
+  },
+];
+---
+
+<table>
+  <caption class="sr-only">
+    {vi ? 'Dữ liệu cục bộ đang sử dụng' : 'Current local storage entries'}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">{vi ? 'Tên khóa' : 'Storage key'}</th>
+      <th scope="col">{vi ? 'Dữ liệu và mục đích' : 'What it stores and why'}</th>
+    </tr>
+  </thead>
+  {[records.slice(0, 4), records.slice(4)].map((group, index) => (
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">
+          {index === 0
+            ? vi
+              ? 'Lưu trữ cần thiết để giữ tiến trình'
+              : 'Necessary storage for local progress'
+            : vi
+              ? 'Tùy chọn hiển thị và âm thanh'
+              : 'Preference storage'}
+        </th>
+      </tr>
+      {group.map((record) => (
+        <tr>
+          <th scope="row">
+            <code>{record.key}</code>
+          </th>
+          <td>{record[locale]}</td>
+        </tr>
+      ))}
+    </tbody>
+  ))}
+</table>
+
+<style>
+  table {
+    table-layout: fixed;
+  }
+  th:first-child {
+    width: 40%;
+  }
+</style>

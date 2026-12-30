@@ -1,0 +1,71 @@
+---
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import { siteConfig } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMMON_UI, getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+interface Props {
+  locale: Locale;
+  slug: 'about' | 'privacy-policy' | 'cookie-policy' | 'terms' | 'contact';
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+}
+const { locale, slug, title, description, heading, intro } = Astro.props;
+const canonicalPath = getLocalizedPath(slug, locale);
+const items = [
+  { name: COMMON_UI[locale].home, url: siteConfig.siteUrl + getLocalizedPath('/', locale) },
+  { name: heading, url: siteConfig.siteUrl + canonicalPath },
+];
+const showDate = slug !== 'about' && slug !== 'contact';
+const updated =
+  showDate &&
+  new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(siteConfig.lastPolicyUpdate));
+---
+
+<BaseLayout {title} {description} {canonicalPath} {locale} schemas={[buildBreadcrumbSchema(items)]}>
+  <Breadcrumbs {locale} {items} />
+  <article class="prose policy">
+    <h1>{heading}</h1>
+    {updated && (
+      <p class="updated">
+        {locale === 'vi' ? 'Cập nhật lần cuối:' : 'Last updated:'}{' '}
+        <time datetime={siteConfig.lastPolicyUpdate}>{updated}</time>
+      </p>
+    )}
+    <p class="intro">{intro}</p>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    margin-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+  .policy .intro {
+    font-size: 1.12em;
+    line-height: 1.65;
+    padding-bottom: 1.25em;
+    border-bottom: 1px solid var(--edge);
+    text-wrap: pretty;
+  }
+  .policy .updated {
+    color: var(--ink-muted);
+    font-size: 0.9em;
+    margin-block: 0.75em 0;
+  }
+  .policy :global(code) {
+    font-size: 0.93em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .policy :global(a:hover) {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+</style>

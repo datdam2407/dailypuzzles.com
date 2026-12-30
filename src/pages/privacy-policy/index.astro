@@ -1,0 +1,78 @@
+---
+import ContactEmail from '@/components/policies/ContactEmail.astro';
+import FutureAds from '@/components/policies/FutureAds.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="en"
+  slug="privacy-policy"
+  title="Privacy policy: puzzle progress and your data"
+  description="See what stays in your browser when you play, how to export or erase saved puzzles, what happens if you email us and which privacy choices you have."
+  heading="Privacy policy"
+  intro={`You can play on ${siteConfig.brandName} without giving us your name, email address or password. Your puzzle progress stays in the browser you use to play.`}
+>
+  <h2>What your browser remembers</h2>
+  <p>
+    When storage is available, we use <code>localStorage</code> to keep your scores, playing streak,
+    daily results and unfinished crosswords, numbered word grids and Sudoku boards with pencil notes. It also remembers your display theme
+    (including large text) and sound preference. We don’t receive a copy of your saved games.
+  </p>
+  <p>
+    Someone using the same browser profile can see that progress. A different browser or device won’t
+    automatically have it. As with any web page, loading a puzzle sends basic connection details, such as
+    your IP address and the requested page, to the hosting provider so it can deliver the page.
+  </p>
+
+  <h2>How long saves last and how to erase them</h2>
+  <p>
+    We keep a limited history: up to 365 active dates, the 20 most recent results per game and 180 daily
+    results. Older records roll off as you play. Other entries can remain until replaced, cleared or
+    removed by the browser. See the <a href="/cookie-policy/">cookie and storage policy</a> for details.
+  </p>
+  <p>
+    Open <a href="/progress/">My progress</a> in the same browser to export a copy or erase local
+    progress. Clearing progress removes saved grids, scores and preferences together. Delete any exported
+    files separately. We can’t recover a cleared grid for you.
+  </p>
+
+  <h2>Children and shared devices</h2>
+  <p>
+    Games have no chat, social posting or upload to a public profile. We don’t knowingly collect personal
+    information from children. Parents and caregivers can clear a child’s progress using the steps above.
+    If a child has sent personal details, please ask us to remove them without repeating the details in
+    your request.
+  </p>
+
+  <h2>When you choose to email</h2>
+  <p>
+    An email you send includes your address, message and any attachments you choose to share. We use them
+    to handle your question or report, not to link you to a game history. We keep correspondence only as
+    long as needed to resolve the issue or meet a legal obligation. Please remove private details from
+    screenshots before sending them.
+  </p>
+
+  <h2>Possible future services</h2>
+  <p>
+    No advertising or analytics tools run on this site today. In the future we may offer optional,
+    privacy-respecting analytics to count visits to puzzle pages in aggregate, without collecting
+    individual answers. We would update this policy and ask for consent where required before enabling
+    optional services.
+  </p>
+  <FutureAds locale="en" />
+
+  <h2>Your privacy rights</h2>
+  <p>
+    Depending on where you live, laws such as the GDPR, CCPA or an applicable PDPA may let you access,
+    correct, delete or obtain a copy of personal data we hold. You may also be able to object to or
+    restrict processing, withdraw consent, opt out of sale or sharing, or contact your local privacy
+    authority. We don’t sell your personal information.
+  </p>
+  <p>
+    For a privacy question or request, describe what you want us to do and, if relevant, when you
+    contacted us. Please don’t send passwords or a copy of your game history. To manage data that only
+    exists on your device, use the controls above.
+  </p>
+  <ContactEmail locale="en" />
+</PolicyPage>

@@ -1,0 +1,64 @@
+---
+import ContactEmail from '@/components/policies/ContactEmail.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="en"
+  slug="contact"
+  title="Contact us about puzzles, accessibility or copyright"
+  description="Learn what to include when reporting a broken puzzle, a confusing crossword clue, an accessibility barrier or a possible copyright issue by email."
+  heading={`Contact ${siteConfig.brandName}`}
+  intro="Found a clue with two good answers? Having trouble moving around a grid? A short email with the puzzle title and a link to the page is a useful starting point."
+>
+  <ContactEmail locale="en" />
+
+  <h2>Report a clue or a technical problem</h2>
+  <ul>
+    <li>
+      <strong>Identify the puzzle.</strong> Include its title, page address and language. For a daily
+      puzzle, add the date shown on the page.
+    </li>
+    <li>
+      <strong>Point to the spot.</strong> For a crossword, quote the clue and its number and direction,
+      such as “4 Down”. For a grid, give the row and column. Tell us which answer you expected and why.
+    </li>
+    <li>
+      <strong>Describe what happened.</strong> If a control didn’t work, include the steps you took,
+      browser and device. A screenshot is optional. Crop it to the puzzle and hide names, email
+      addresses, notifications and other private details.
+    </li>
+  </ul>
+
+  <h2>Accessibility feedback</h2>
+  <p>
+    Tell us what you were trying to do and where you got stuck. For example, did the keyboard focus
+    disappear or did a clue get cut off when you enlarged the text? If useful, mention your zoom level or
+    assistive technology. You don’t need to share any medical information. Our
+    <a href="/accessibility/">accessibility guide</a> covers the available controls.
+  </p>
+
+  <h2>Copyright and DMCA notices</h2>
+  <p>
+    For a copyright concern, identify the original work, the material you believe infringes it and its
+    exact location on the site. Include a way to reach you. If you’re making a formal DMCA notice,
+    include the following as well:
+  </p>
+  <ul>
+    <li>Your name, mailing address, phone number and email address.</li>
+    <li>
+      A statement that you believe in good faith the use isn’t authorized by the rights holder, their
+      agent or the law.
+    </li>
+    <li>
+      A statement that the information is accurate and, under penalty of perjury, that you’re authorized
+      to act for the owner of the exclusive right involved.
+    </li>
+    <li>Your physical or electronic signature.</li>
+  </ul>
+  <p>
+    For printing permissions, see the <a href="/terms/">terms of use</a>. For questions about your saved
+    data or what an email shares, see the <a href="/privacy-policy/">privacy policy</a>.
+  </p>
+</PolicyPage>

@@ -1,0 +1,51 @@
+---
+import type { Locale } from '@/lib/i18n/ui';
+interface Props {
+  items: { url: string; name: string }[];
+  locale: Locale;
+}
+const { items, locale } = Astro.props;
+---
+
+<nav class="crumbs no-print" aria-label={locale === 'en' ? 'Breadcrumbs' : 'Đường dẫn'}>
+  <ol>
+    {items.map(({ url, name }, i) => (
+      <li>
+        {i === items.length - 1 ? (
+          <span aria-current="page">{name}</span>
+        ) : (
+          <a href={new URL(url).pathname}>{name}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs {
+    color: var(--ink-muted);
+    margin: 17px 0 18px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  ol,
+  li,
+  a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  a {
+    color: var(--accent);
+    min-height: 44px;
+    min-width: 44px;
+    font-weight: 650;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  li:not(:last-child)::after {
+    content: '/';
+    margin: 0 12px;
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { siteConfig } from '@/config/site';
+import { mark } from '@/assets/brand';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+interface Props {
+  locale: Locale;
+}
+const demo = siteConfig.brandName.endsWith(' Demo');
+const name = demo ? siteConfig.brandName.slice(0, -5) : siteConfig.brandName;
+---
+
+<a class="brand" href={getLocalizedPath('/', Astro.props.locale)} aria-label={siteConfig.brandName}>
+  <img alt="" width="40" height="40" src={mark} />
+  <span>
+    {name.endsWith('Lab') ? (
+      <>
+        {name.slice(0, -3)}
+        <span class="accent">Lab</span>
+      </>
+    ) : (
+      name
+    )}
+  </span>
+  {demo && <small>Demo</small>}
+</a>
+<style>
+  .brand {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.65rem;
+    letter-spacing: -0.057em;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  small {
+    font-size: 0.68rem;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 7px;
+    border-radius: 7px;
+  }
+  :global(header) .brand {
+    max-width: min(42vw, 260px);
+  }
+  .brand > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-bottom: 2px;
+  }
+  :global(html[data-senior-mode='true'] header) .brand {
+    font-size: 1.4rem;
+  }
+  @media (max-width: 1320px) {
+    small {
+      display: none;
+    }
+  }
+  .accent {
+    color: var(--accent);
+  }
+  @media (max-width: 580px) {
+    .brand,
+    :global(html[data-senior-mode='true'] header) .brand {
+      font-size: 1.11rem;
+      gap: 5px;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  @media (max-width: 375px) {
+    .brand,
+    :global(html[data-senior-mode='true'] header) .brand {
+      font-size: 1rem;
+      gap: 3px;
+    }
+    .brand img {
+      width: 25px;
+      height: 25px;
+    }
+  }
+</style>

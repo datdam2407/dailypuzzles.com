@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import { gamePaths, catalog, selectGames, type Game } from '@/lib/seo/routes';
+import GamePageTemplate from '@/components/seo/GamePageTemplate.astro';
+export async function getStaticPaths() {
+  return gamePaths('puzzles', 'en');
+}
+interface Props {
+  entry: Game;
+}
+const { entry } = Astro.props;
+const { games } = await catalog(entry.data.locale);
+const { Content } = await render(entry);
+---
+
+<GamePageTemplate game={entry} related={selectGames(games, entry.data.relatedSlugs)}>
+  <Content slot="article" />
+</GamePageTemplate>

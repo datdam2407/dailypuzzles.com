@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import type { Locale } from '@/lib/i18n/ui';
+import { catalog, selectGames } from '@/lib/seo/routes';
+import { DAILY_ID } from '@/lib/game/daily-challenge';
+import GamePageTemplate from './GamePageTemplate.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { games } = await catalog(locale);
+const daily = games.filter(({ data }) => data.hub === 'daily');
+if (daily.length !== 1 || daily[0].data.slug !== DAILY_ID)
+  throw new Error(`Expected one daily challenge for ${locale}`);
+const [game] = daily;
+const { Content } = await render(game);
+---
+
+<GamePageTemplate {game} related={selectGames(games, game.data.relatedSlugs)}>
+  <Content slot="article" />
+</GamePageTemplate>

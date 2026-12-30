@@ -1,0 +1,67 @@
+---
+slug: major-system
+locale: vi
+title: 'Major System: Cách Biến Con Số Thành Hình Ảnh Dễ Nhớ'
+description: 'Học kỹ thuật ghi nhớ Major System với công cụ chuyển đổi số sang phụ âm 0-9, bảng từ khóa mẫu tiếng Việt và bài tập tương tác nhớ dãy số dài.'
+h1: 'Cách biến dãy số thành hình ảnh bằng Major System'
+tldr: 'Major System giúp bạn nhớ dãy số bằng cách đổi từng chữ số thành phụ âm rồi ghép thành từ dễ hình dung. Ví dụ, 1 ứng với T, 2 ứng với N. Ghép T và N thành “tên” rồi hình dung một mũi tên. Khi cần nhớ lại, đọc từ “tên” để lấy lại cặp số 12. Với dãy dài, hãy chia thành từng cặp rồi nối các hình ảnh thành một câu chuyện theo đúng thứ tự đó.'
+readingTimeMin: 4
+embeddedPracticeId: major-system-lab
+relatedGameSlugs: [number-memory, daily-challenge]
+updatedAt: '2026-12-28'
+faqs:
+  - question: 'Có cần học đủ 100 cặp số?'
+    answer: 'Không. Hãy tập với vài cặp quen thuộc trước.'
+  - question: 'Dấu thanh có mang mã số không?'
+    answer: 'Không. Cả “sơn” lẫn “sờn” đều có S và N, tức 02.'
+  - question: 'Nếu còn lẻ một chữ số thì sao?'
+    answer: 'Nhẩm riêng chữ số cuối, đừng tự thêm số 0.'
+  - question: 'Tôi tự chọn từ khóa được không?'
+    answer: 'Được. Hãy dùng nhất quán một từ cho mỗi cặp.'
+---
+
+import MajorSystemLab from '@/components/labs/MajorSystemLab.svelte';
+
+## Bước 1: Đổi chữ số thành phụ âm
+
+Thử đọc **02** thành “không, hai”. Theo bảng dưới đây, bạn có thể chọn S cho số 0 và N cho số 2. Thêm nguyên âm Ơ vào giữa, bạn được từ **sơn**. Hãy tưởng tượng một lon sơn đỏ còn mở nắp.
+
+Đây là quy ước dùng trong bài tập tiếng Việt. Nếu một chữ số có hai lựa chọn, hãy chọn phụ âm giúp bạn tìm được từ quen thuộc hơn.
+
+- **0** x hoặc s; **1** t hoặc đ; **2** n; **3** m; **4** r.
+- **5** l; **6** ch hoặc tr; **7** c hoặc k; **8** v hoặc ph; **9** b hoặc p.
+
+Khi nhìn thấy lon sơn, bạn đọc “sơn”, lấy S rồi N để viết lại **02**. Chỉ lấy phụ âm của từ khóa. Nếu đọc cả cụm “lon sơn”, bạn sẽ vô tình thêm hai chữ số ở đầu.
+
+## Bước 2: Chọn từ khóa cho từng cặp
+
+Từ khóa là từ bạn dùng đi dùng lại cho một cặp số. Thử che phần số, đọc từng từ dưới đây rồi đoán xem từ đó gợi ra cặp nào.
+
+- **01** sắt, **02** sơn, **03** sâm.
+- **11** Tết, **12** tên, **13** tim.
+- **21** nét, **22** nón, **23** năm.
+- **31** mắt, **32** men.
+
+Từ khóa tiếng Việt là những liên tưởng sáng tạo, không phải lúc nào cũng khớp cả hai phụ âm. Ví dụ, bạn có thể chọn “kính” cho **00** vì hai mắt kính tròn như hai số 0. Hãy nhớ riêng những ngoại lệ này.
+
+Nhập từ hai đến sáu chữ số để xem các phụ âm và từ khóa gợi ý theo cặp. Sau đó, thử sức với năm thẻ câu hỏi.
+
+<MajorSystemLab locale="vi" client:visible />
+
+## Bước 3: Kể chuyện để nhớ 120222
+
+Chia từ trái sang phải: **12 02 22**. Ba cặp phụ âm tương ứng là T–N, S–N và N–N. Đọc lần lượt: **tên, sơn, nón**.
+
+Một mũi tên bay vút qua sân, đâm thủng lon sơn. Tia sơn đỏ phun thẳng vào chiếc nón lá bà vừa phơi. Bạn nghe một tiếng “bụp” rồi thấy vệt đỏ chảy dọc vành nón.
+
+Bây giờ hãy nhìn đi chỗ khác. Vật gì bay qua sân? Nó đâm trúng thứ gì? Vật nào bị nhuộm đỏ? Gọi tên từng hình ảnh rồi viết đủ hai chữ số cho mỗi từ khóa. Ghép lại, bạn sẽ có **120222**.
+
+## Bước 4: Tìm chỗ dễ nhầm
+
+Nếu bạn viết **122022**, hãy đọc lại “sơn”. Bạn nhớ đúng hình ảnh nhưng đã đảo S và N. Nếu quên cả chiếc nón, thử hình dung sơn đỏ nhỏ giọt từ vành nón xuống tay mình.
+
+Thử một dãy mới trong [bài kiểm tra trí nhớ số](/vi/tests/number-memory/). Nếu hay đảo thứ tự, hãy thử bấm lại các ô theo thứ tự chúng sáng lên trong [bài tập ghi nhớ trình tự](/vi/tests/sequence-memory/). Hôm sau, quay lại với [thử thách hằng ngày](/vi/daily/).
+
+## Luyện tập giúp ích ra sao?
+
+Trong bài [Acquisition of a Memory Skill](https://pubmed.ncbi.nlm.nih.gov/7375930/) đăng trên tạp chí *Science* năm 1980, Ericsson, Chase và Faloon mô tả một người chạy bộ đã tập nhớ dãy số bằng cách liên hệ từng nhóm số với thành tích chạy. Nghiên cứu này không kiểm nghiệm trực tiếp Major System và không chứng minh rằng tập nhớ số giúp cải thiện mọi dạng trí nhớ.

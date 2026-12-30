@@ -1,0 +1,81 @@
+---
+import ContactEmail from '@/components/policies/ContactEmail.astro';
+import FutureAds from '@/components/policies/FutureAds.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="vi"
+  slug="privacy-policy"
+  title="Chính sách quyền riêng tư và dữ liệu khi giải đố"
+  description="Tìm hiểu trình duyệt lưu gì khi bạn giải đố, cách xuất hoặc xóa tiến trình, cách chúng tôi xử lý email và các quyền của bạn đối với dữ liệu cá nhân."
+  heading="Chính sách quyền riêng tư"
+  intro={`Bạn không cần cung cấp họ tên, địa chỉ email hay mật khẩu để chơi trên ${siteConfig.brandName}. Tiến trình giải đố được lưu ngay trong trình duyệt bạn đang dùng.`}
+>
+  <h2>Trình duyệt lưu những gì?</h2>
+  <p>
+    Nếu trình duyệt cho phép, trang dùng bộ nhớ cục bộ (<code>localStorage</code>) để lưu điểm, chuỗi
+    ngày chơi, kết quả hằng ngày và các bảng ô chữ, ô chữ đánh số và Sudoku đang giải dở, kể cả ghi chú bằng bút chì. Bộ nhớ này cũng ghi nhớ giao
+    diện bạn chọn (kể cả chế độ chữ lớn) và tùy chọn âm thanh. Chúng tôi không nhận bản sao các lượt chơi
+    đã lưu.
+  </p>
+  <p>
+    Người dùng chung hồ sơ trình duyệt có thể thấy tiến trình của bạn. Dữ liệu không tự chuyển sang trình
+    duyệt hay thiết bị khác. Khi bạn mở một trang, đơn vị lưu trữ trang web nhận một số thông tin kết nối
+    cơ bản như địa chỉ IP và đường dẫn bạn yêu cầu để có thể gửi nội dung đến trình duyệt.
+  </p>
+
+  <h2>Thời gian lưu và cách xóa tiến trình</h2>
+  <p>
+    Lịch sử lưu tối đa 365 ngày có chơi, 20 kết quả gần nhất của mỗi trò và 180 kết quả thử thách ngày.
+    Khi đạt giới hạn, kết quả mới sẽ thay thế kết quả cũ nhất. Các mục khác có thể còn lại cho đến khi
+    được ghi đè, do bạn xóa hoặc do trình duyệt tự dọn dẹp. Xem chi tiết trong
+    <a href="/vi/cookie-policy/">chính sách cookie và bộ nhớ trình duyệt</a>.
+  </p>
+  <p>
+    Mở trang <a href="/vi/progress/">Tiến trình</a> trên chính trình duyệt đã dùng để chơi nếu muốn xuất
+    bản sao hoặc xóa tiến trình. Khi xóa, các bảng đang chơi, điểm và tùy chọn cũng bị xóa. Bạn cần xóa
+    riêng những tệp đã tải về. Chúng tôi không thể khôi phục bảng đã xóa.
+  </p>
+
+  <h2>Trẻ em và thiết bị dùng chung</h2>
+  <p>
+    Trò chơi không có chức năng trò chuyện, đăng bài lên mạng xã hội hay tải nội dung lên hồ sơ công
+    khai. Chúng tôi không chủ động thu thập thông tin cá nhân của trẻ em. Cha mẹ và người chăm sóc có thể
+    xóa tiến trình của trẻ theo hướng dẫn ở trên. Nếu trẻ đã gửi thông tin cá nhân, hãy đề nghị chúng tôi
+    xóa mà không cần nhắc lại các thông tin đó trong thư.
+  </p>
+
+  <h2>Khi bạn chủ động gửi email</h2>
+  <p>
+    Khi bạn gửi thư, chúng tôi nhận được địa chỉ email, nội dung thư và các tệp bạn chọn đính kèm. Chúng
+    tôi dùng những thông tin này để giải đáp thắc mắc hoặc xử lý phản ánh, không gắn chúng với lịch sử
+    chơi. Chúng tôi chỉ giữ thư trong thời gian cần thiết để giải quyết vấn đề hoặc thực hiện nghĩa vụ
+    pháp lý. Hãy che các chi tiết riêng tư trên ảnh chụp màn hình trước khi gửi.
+  </p>
+
+  <h2>Những dịch vụ có thể được bổ sung sau này</h2>
+  <p>
+    Hiện trang không chạy quảng cáo hay công cụ phân tích. Sau này, chúng tôi có thể bổ sung tính năng
+    thống kê tùy chọn, tôn trọng quyền riêng tư, chỉ tổng hợp số lượt truy cập từng trang đố mà không thu
+    thập đáp án của từng người. Trước khi bật các dịch vụ tùy chọn, chúng tôi sẽ cập nhật chính sách và
+    xin phép bạn nếu pháp luật yêu cầu.
+  </p>
+  <FutureAds locale="vi" />
+
+  <h2>Quyền của bạn đối với dữ liệu cá nhân</h2>
+  <p>
+    Tùy nơi bạn sinh sống, các quy định như GDPR, CCPA hay luật bảo vệ dữ liệu cá nhân (PDPA) được áp
+    dụng có thể cho phép bạn xem, sửa, xóa hoặc nhận bản sao dữ liệu cá nhân do chúng tôi lưu giữ. Bạn
+    cũng có thể có quyền phản đối hoặc hạn chế việc xử lý, rút lại sự đồng ý, từ chối việc bán hoặc chia
+    sẻ dữ liệu hay liên hệ cơ quan bảo vệ dữ liệu tại địa phương. Chúng tôi không bán thông tin cá nhân
+    của bạn.
+  </p>
+  <p>
+    Khi có câu hỏi hoặc yêu cầu về quyền riêng tư, hãy nêu việc bạn muốn chúng tôi thực hiện và thời điểm
+    bạn từng liên hệ, nếu có. Đừng gửi mật khẩu hay bản sao lịch sử chơi. Với dữ liệu chỉ có trên thiết
+    bị của bạn, hãy dùng các công cụ nêu trên.
+  </p>
+  <ContactEmail locale="vi" />
+</PolicyPage>

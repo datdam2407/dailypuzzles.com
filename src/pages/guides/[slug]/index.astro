@@ -1,0 +1,12 @@
+---
+import GuidePage from '@/components/seo/GuidePage.astro';
+import { guidePaths, type Guide } from '@/lib/seo/routes';
+export async function getStaticPaths() {
+  return guidePaths('en');
+}
+interface Props {
+  entry: Guide;
+}
+---
+
+<GuidePage entry={Astro.props.entry} />

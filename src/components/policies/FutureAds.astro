@@ -1,0 +1,50 @@
+---
+import type { Locale } from '@/lib/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const google = 'https://adssettings.google.com';
+const choices = 'https://www.aboutads.info/choices/';
+---
+
+{locale === 'vi' ? (
+  <>
+    <p>
+      Nếu sau này trang web có quảng cáo, Google AdSense và các mạng quảng cáo bên thứ ba khác có thể
+      dùng cookie và thẻ theo dõi nhỏ (web beacon) để đo lượt hiển thị và cá nhân hóa quảng cáo dựa trên
+      những lần bạn truy cập trang này và các trang web khác trước đó.
+    </p>
+    <p>
+      Bạn có thể tắt quảng cáo được cá nhân hóa của Google trong
+      <a href={google} rel="noreferrer">
+        Cài đặt quảng cáo của Google
+      </a>{' '}
+      hoặc từ chối quảng cáo theo sở thích từ các mạng tham gia chương trình tại{' '}
+      <a href={choices} rel="noreferrer">
+        YourAdChoices
+      </a>
+      . Các lựa chọn này không chặn mọi quảng cáo.
+    </p>
+  </>
+) : (
+  <>
+    <p>
+      If we introduce advertising, Google AdSense and other third-party ad networks may use cookies and
+      web beacons to measure ad views and personalize ads based on your earlier visits to this site and
+      other websites.
+    </p>
+    <p>
+      You can turn off Google’s personalized ads in
+      <a href={google} rel="noreferrer">
+        Google Ads Settings
+      </a>{' '}
+      or opt out of interest-based ads from participating networks at{' '}
+      <a href={choices} rel="noreferrer">
+        YourAdChoices
+      </a>
+      . These choices don’t block all ads.
+    </p>
+  </>
+)}

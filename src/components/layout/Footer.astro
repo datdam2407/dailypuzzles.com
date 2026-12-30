@@ -1,0 +1,108 @@
+---
+import { siteConfig } from '@/config/site';
+import { COMMON_UI, getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+import Brand from './Brand.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const vi = locale === 'vi';
+const ui = COMMON_UI[locale];
+const hubs = ['puzzles', 'crosswords', 'kids', 'memory', 'daily', 'progress', 'guides'] as const;
+const info = {
+  about: vi ? 'Giới thiệu' : 'About Us',
+  'privacy-policy': vi ? 'Chính sách bảo mật' : 'Privacy Policy',
+  'cookie-policy': vi ? 'Chính sách cookie' : 'Cookie Policy',
+  terms: vi ? 'Điều khoản sử dụng' : 'Terms of Service',
+  contact: vi ? 'Liên hệ' : 'Contact Us',
+  accessibility: vi ? 'Hỗ trợ tiếp cận' : 'Accessibility',
+};
+---
+
+<footer>
+  <div class="wrap columns">
+    <div class="about">
+      <Brand {locale} />
+      <p>
+        {vi
+          ? 'Câu đố miễn phí mỗi ngày cho cả gia đình. Điểm số và ván chơi của bạn được lưu trong trình duyệt này.'
+          : 'Free daily puzzles for the whole family. Your scores and unfinished grids stay in this browser.'}
+      </p>
+      <small>
+        © {new Date().getFullYear()} {siteConfig.brandName}
+      </small>
+    </div>
+    <nav aria-label={vi ? 'Khám phá' : 'Explore'}>
+      <h2>{vi ? 'Khám phá' : 'Explore'}</h2>
+      {hubs.map((h) => (
+        <a href={getLocalizedPath(h, locale)}>{ui.nav[h]}</a>
+      ))}
+    </nav>
+    <nav aria-label={vi ? 'Thông tin và chính sách' : 'Information & policies'}>
+      <h2>{vi ? 'Thông tin và chính sách' : 'Information & policies'}</h2>
+      {Object.entries(info).map(([slug, label]) => (
+        <a href={getLocalizedPath(slug, locale)}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>
+<style>
+  footer {
+    margin-top: clamp(52px, 6vw, 88px);
+    border-top: 1px solid var(--edge);
+    background: var(--bg-surface);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1.45fr 0.9fr 1fr;
+    gap: 26px 6%;
+    padding-block: 44px;
+  }
+  .about p,
+  small {
+    display: block;
+    max-width: 36ch;
+    margin-top: 12px;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+  .about small {
+    margin-top: 26px;
+    font-size: 0.85rem;
+  }
+  h2 {
+    font-size: 1.02rem;
+    margin: 11px 0;
+    letter-spacing: -0.015em;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+  nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+      padding-block: 36px;
+    }
+    .about {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 490px) {
+    .columns {
+      gap: 18px;
+      grid-template-columns: 0.88fr 1.12fr;
+    }
+    .about small {
+      margin-top: 10px;
+    }
+  }
+</style>

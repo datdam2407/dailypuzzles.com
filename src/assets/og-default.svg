@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+ <title id="title">{brand} — Daily 3-Minute Memory Challenge</title>
+ <defs><linearGradient id="wash" x2="1" y2="1"><stop stop-color="#fafaff"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient></defs>
+ <rect width="1200" height="630" fill="url(#wash)"/>
+ <g font-family="Arial, sans-serif" font-weight="bold" fill="#0f172a">
+  <text x="72" y="119" font-size="62">{brand}</text>
+  <text x="67" y="275" font-size="86">Daily 3-Minute</text>
+  <text x="67" y="382" font-size="81" fill="#4338ca">Memory Challenge</text>
+  <text x="72" y="497" font-size="34" fill="#334155" font-weight="normal">Digits • Spatial patterns • Faces</text>
+  <g transform="translate(845 118) rotate(-8)">
+   <rect y="7" width="250" height="250" rx="45" fill="#3730a3"/><rect width="250" height="250" rx="45" fill="#4338ca"/>
+   <text x="125" y="188" font-size="178" text-anchor="middle" fill="#fff">7</text>
+  </g>
+  <g transform="translate(841 334) rotate(10)">
+   <rect width="190" height="190" rx="38" fill="#90e6d2"/>
+   <path d="M35 35h50v50H35zM105 105h50v50h-50z" fill="#047857"/><path d="M105 35h50v50h-50zM35 105h50v50H35z" fill="#fff"/>
+  </g>
+  <circle cx="1080" cy="439" r="92" fill="#ffceac"/>
+  <path d="M1024 496q18-70 56-51 38-19 56 51a82 82 0 0 1-112 0Z" fill="#9a3412"/>
+  <circle cx="1080" cy="408" r="33" fill="#9a3412"/>
+ </g>
+</svg>

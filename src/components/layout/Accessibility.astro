@@ -1,0 +1,87 @@
+---
+import { siteConfig } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { COMMON_UI, getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+import Breadcrumbs from '../seo/Breadcrumbs.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const vi = locale === 'vi';
+const title = vi
+  ? 'Hướng dẫn sử dụng các tính năng tiếp cận | {brand}'
+  : 'Accessibility and Relaxed Play Settings | {brand}';
+const description = vi
+  ? 'Tìm hiểu cách bật chữ lớn, tăng độ tương phản, luyện tập không giới hạn giờ, tắt âm thanh và sử dụng bàn phím trong các trò chơi trí nhớ.'
+  : 'Learn how to use large text, higher contrast, relaxed timing, keyboard controls and optional sound when playing memory games on this site.';
+const canonicalPath = getLocalizedPath('accessibility', locale);
+const heading = vi ? 'Tuyên bố về khả năng tiếp cận' : 'Accessibility statement';
+const items = [
+  { name: COMMON_UI[locale].home, url: Astro.site!.origin + getLocalizedPath('/', locale) },
+  { name: heading, url: Astro.site!.origin + canonicalPath },
+];
+---
+
+<BaseLayout {title} {description} {canonicalPath} {locale} schemas={[buildBreadcrumbSchema(items)]}>
+  <Breadcrumbs {locale} {items} />
+  <article class="prose">
+    <h1>{heading}</h1>
+    {vi ? (
+      <>
+        <p>
+          {siteConfig.brandName} hướng tới WCAG 2.2. Chúng tôi chưa kiểm định độc lập toàn bộ trang web.
+          Một số bài tập như nhớ hình và thứ tự ô sáng vẫn dựa vào khả năng quan sát.
+        </p>
+        <h2>Chữ lớn và nhịp chơi</h2>
+        <p>
+          Chọn Aa trên đầu trang để tăng cỡ chữ, độ tương phản và chuyển sang chế độ Thư giãn. Bạn có thể
+          xem các con số và cặp từ đến khi sẵn sàng. Các ô sáng chậm hơn và có thể phát lại trong lúc
+          học. Hãy chọn Thử thách trước khi bắt đầu nếu muốn giới hạn thời gian quan sát.
+        </p>
+        <p>
+          Trong Thử thách Ngày, chế độ Thư giãn vẫn giới hạn thời gian quan sát: 5,5 giây cho dãy số, 4,2
+          giây cho lưới và 18 giây cho hồ sơ. Bạn có thể trả lời mà không bị giới hạn thời gian.
+        </p>
+        <h2>Bàn phím và âm thanh</h2>
+        <p>
+          Dùng Tab và Shift + Tab để di chuyển, Enter hoặc phím cách để chọn. Dùng các phím mũi tên trong
+          bảng ô. Nhấn Escape để tạm dừng khi không ở chế độ toàn màn hình. Nhấn F ngoài ô nhập liệu để
+          chuyển chế độ toàn màn hình nếu trình duyệt hỗ trợ.
+        </p>
+        <p>
+          Bạn có thể tắt âm thanh bằng nút loa của trò chơi. Chữ lớn và lựa chọn âm thanh được lưu trên
+          thiết bị này nếu trình duyệt cho phép.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          {siteConfig.brandName} aims to follow WCAG 2.2. The full site has not been independently
+          certified. Some exercises, including pattern recall and flashing sequences, still rely on
+          visual perception.
+        </p>
+        <h2>Reading and pacing</h2>
+        <p>
+          Use Aa in the header to increase text size and contrast and switch to Relaxed Mode. Study
+          numbers and word pairs until you’re ready. Flashes play more slowly and can be replayed during
+          study. Choose Challenge Mode before you start to limit study time instead.
+        </p>
+        <p>
+          The Daily Challenge still limits study time in Relaxed Mode: 5.5 seconds for the digits, 4.2
+          seconds for the grid and 18 seconds for the profiles. There is no time limit for answering.
+        </p>
+        <h2>Keyboard and sound</h2>
+        <p>
+          Move with Tab and Shift + Tab. Activate buttons with Enter or Space. Use arrow keys to navigate
+          the grid. Press Escape to pause outside fullscreen. Press F outside text fields for fullscreen
+          if your browser supports it.
+        </p>
+        <p>
+          Use the speaker button to mute a game. Large text and audio preferences stay on this device if
+          your browser allows local storage.
+        </p>
+      </>
+    )}
+  </article>
+</BaseLayout>

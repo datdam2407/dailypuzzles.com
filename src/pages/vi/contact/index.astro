@@ -1,0 +1,65 @@
+---
+import ContactEmail from '@/components/policies/ContactEmail.astro';
+import PolicyPage from '@/components/policies/PolicyPage.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<PolicyPage
+  locale="vi"
+  slug="contact"
+  title="Liên hệ về câu đố, khả năng tiếp cận và bản quyền"
+  description="Xem những thông tin nên gửi qua email khi bạn phát hiện lỗi trong đề, gợi ý ô chữ chưa rõ, trở ngại khi sử dụng trang hoặc vấn đề về bản quyền."
+  heading={`Liên hệ ${siteConfig.brandName}`}
+  intro="Bạn thấy hai đáp án cùng khớp với một gợi ý? Bạn không di chuyển được giữa các ô trên bảng? Hãy bắt đầu thư bằng tên đề và đường dẫn đến trang bạn đang chơi."
+>
+  <ContactEmail locale="vi" />
+
+  <h2>Góp ý về gợi ý ô chữ hoặc báo lỗi kỹ thuật</h2>
+  <ul>
+    <li>
+      <strong>Cho biết bạn đang giải đề nào.</strong> Ghi tên đề, đường dẫn và ngôn ngữ bạn chọn. Nếu là
+      đề hằng ngày, hãy ghi cả ngày hiển thị trên trang.
+    </li>
+    <li>
+      <strong>Chỉ rõ vị trí.</strong> Với ô chữ, hãy chép lại gợi ý, số thứ tự và hướng điền, chẳng hạn
+      “4 dọc”. Với bảng số, hãy ghi hàng và cột. Cho biết bạn nghĩ đáp án nên là gì và vì sao.
+    </li>
+    <li>
+      <strong>Mô tả điều đã xảy ra.</strong> Nếu một nút không hoạt động, hãy kể lại các bước đã làm,
+      trình duyệt và thiết bị bạn dùng. Bạn có thể gửi kèm ảnh chụp màn hình. Chỉ giữ lại phần đề đố và
+      che tên, địa chỉ email, thông báo cùng các thông tin riêng tư khác.
+    </li>
+  </ul>
+
+  <h2>Phản ánh về khả năng tiếp cận</h2>
+  <p>
+    Hãy cho biết bạn muốn làm gì và gặp khó khăn ở bước nào. Chẳng hạn, khi dùng bàn phím, bạn có dễ nhận
+    ra ô đang chọn không? Khi phóng to chữ, gợi ý có bị mất một phần không? Nếu thấy cần, hãy nêu mức thu
+    phóng hoặc công cụ hỗ trợ bạn đang dùng. Bạn không cần chia sẻ thông tin sức khỏe. Xem các tùy chọn
+    hiện có trong <a href="/vi/accessibility/">hướng dẫn về khả năng tiếp cận</a>.
+  </p>
+
+  <h2>Thông báo về bản quyền và DMCA</h2>
+  <p>
+    Khi phản ánh về bản quyền, hãy nêu rõ tác phẩm gốc, nội dung bạn cho là vi phạm và vị trí chính xác
+    của nội dung ấy trên trang. Vui lòng cho biết cách liên lạc lại với bạn. Nếu gửi thông báo chính thức
+    theo Đạo luật Bản quyền Thiên niên kỷ Kỹ thuật số của Hoa Kỳ (DMCA), hãy bổ sung:
+  </p>
+  <ul>
+    <li>Họ tên, địa chỉ nhận thư, số điện thoại và địa chỉ email của bạn.</li>
+    <li>
+      Tuyên bố rằng bạn có cơ sở để tin một cách thiện chí rằng việc sử dụng này không được chủ sở hữu
+      quyền, người đại diện của họ hay pháp luật cho phép.
+    </li>
+    <li>
+      Xác nhận thông tin bạn cung cấp là chính xác và cam kết, dưới hình phạt về tội khai man, rằng bạn
+      có thẩm quyền đại diện cho chủ sở hữu độc quyền liên quan.
+    </li>
+    <li>Chữ ký tay hoặc chữ ký điện tử của bạn.</li>
+  </ul>
+  <p>
+    Để biết khi nào được phép in đề, hãy xem <a href="/vi/terms/">điều khoản sử dụng</a>. Nếu có thắc mắc
+    về dữ liệu đã lưu hoặc thông tin chia sẻ qua email, hãy xem
+    <a href="/vi/privacy-policy/">chính sách quyền riêng tư</a>.
+  </p>
+</PolicyPage>

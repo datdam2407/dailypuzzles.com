@@ -1,0 +1,18 @@
+---
+import { COMMON_UI, type Locale } from '@/lib/i18n/ui';
+interface Props {
+  locale: Locale;
+  faqs: { question: string; answer: string }[];
+}
+const { locale, faqs } = Astro.props;
+---
+
+<section aria-labelledby="faq-title">
+  <h2 id="faq-title">{COMMON_UI[locale].questions}</h2>
+  {faqs.map(({ question, answer }) => (
+    <details open>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</section>

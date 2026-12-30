@@ -1,0 +1,58 @@
+---
+slug: killer-sudoku
+locale: vi
+hub: puzzles
+order: 7
+title: 'Killer Sudoku 9×9: Điền số theo tổng nhóm | {brand}'
+description: 'Chơi Killer Sudoku 9×9 miễn phí với ba mức độ khó. Xem các tổ hợp số, ghi chú từng ô và thử quy tắc 45 để giải cả bảng chỉ từ tổng các nhóm.'
+updatedAt: '2026-12-28'
+shortName: Killer Sudoku
+h1: Killer Sudoku 9×9 hằng ngày
+tldr: 'Điền các số từ 1 đến 9 đúng một lần trong mỗi hàng, cột và khối 3×3. Các số trong cùng một nhóm viền nét đứt phải khác nhau và có tổng bằng số nhỏ ở góc nhóm.'
+summary: 'Dùng phép cộng và luật Sudoku để tìm các số trong từng nhóm viền nét đứt.'
+category: sudoku
+badges: [daily, no-time-limit, printable]
+estimatedMinutes: 25
+difficultyLabel: Dễ đến khó
+howToSteps:
+  - 'Chọn Hằng ngày hoặc Tự do. Mức Dễ có vài số cho sẵn. Mức Vừa và Khó chỉ cho biết tổng từng nhóm.'
+  - 'Lần theo nét đứt để đếm số ô trong nhóm. Tìm các số khác nhau có tổng bằng số ở góc nhóm.'
+  - 'Chọn một ô và mở Gợi ý tổng nhóm. Đối chiếu từng tổ hợp với các số trong hàng, cột và khối chứa ô đó.'
+  - 'Bật Ghi chú để đánh dấu các khả năng, tắt đi để nhập đáp án. Bấm Kiểm tra để tìm lỗi hoặc Gợi ý để mở một ô.'
+shortcuts:
+  - key: '← ↑ ↓ →'
+    action: Chọn ô liền kề
+  - key: '1–9'
+    action: Điền số hoặc thêm, bỏ ghi chú
+  - key: N
+    action: Bật hoặc tắt Ghi chú
+  - key: Backspace / Delete
+    action: Xóa số ở ô đang chọn
+  - key: Ctrl/Cmd + Z
+    action: Hoàn tác một bước
+  - key: Ctrl/Cmd + Shift + Z
+    action: Làm lại bước vừa hoàn tác
+strategyTips: 'Tìm nhóm hai ô có tổng 3 hoặc 17. Tổng 3 chỉ có thể là 1 và 2, còn tổng 17 là 8 và 9. Nếu cả hai ô nằm trong cùng một khối, hãy gạch hai số ấy khỏi ghi chú ở các ô còn lại của khối, dù chưa biết số nào đứng trước.'
+faqs:
+  - question: 'Một nhóm có thể nằm trong hai khối không?'
+    answer: 'Có. Hãy theo nét đứt qua cả đường viền đậm. Trong một nhóm, hai ô không được trùng số dù nằm khác hàng, khác cột và khác khối.'
+  - question: 'Vì sao có tổ hợp đúng tổng mà không điền được?'
+    answer: 'Gợi ý tổng nhóm chỉ xét tổng và các số đã điền trong nhóm. Bạn cần tự kiểm tra những ô bên ngoài để loại các tổ hợp không phù hợp.'
+  - question: 'Đề trống có nhiều đáp án không?'
+    answer: 'Không. Mỗi đề chỉ có một đáp án. Mức Khó thường có nhiều nhóm lớn hơn nên bạn cần so sánh nhiều tổ hợp hơn.'
+  - question: 'Tôi muốn giải trên giấy thì làm thế nào?'
+    answer: 'Bấm In đề rồi xem trước bản in. Kiểm tra xem các nét đứt và số nhỏ ở góc nhóm có hiện rõ không.'
+relatedSlugs: [sudoku, jigsaw-sudoku, mini-sudoku]
+---
+
+## Chia tổng 10 cho hai ô
+
+Hai ô cạnh nhau trên một hàng có tổng **10**. Có bốn cặp phù hợp: 1 và 9, 2 và 8, 3 và 7, hoặc 4 và 6. Hai số 5 cộng lại cũng bằng 10 nhưng vi phạm luật không lặp số.
+
+Nếu hàng này đã có 1, 2 và 3, chỉ còn cặp 4 và 6. Cột bên trái đã có 4 thì điền 6 vào ô trái và 4 vào ô phải.
+
+## Tìm ô thứ chín bằng quy tắc 45
+
+Các số từ 1 đến 9 cộng lại bằng **45**. Giả sử bốn nhóm nằm trọn trong một khối, chiếm tám ô. Tổng của từng nhóm là 3, 7, 12 và 17, cộng lại thành 39. Ô cuối cùng phải là **45 − 39 = 6**.
+
+Nếu ô này ghép với một ô ngoài khối thành nhóm có tổng 14, ô bên ngoài sẽ là 8.

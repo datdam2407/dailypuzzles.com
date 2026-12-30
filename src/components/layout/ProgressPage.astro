@@ -1,0 +1,82 @@
+---
+import { previousCrossword } from '@/config/crossword-links';
+import { getCrosswordPack } from '@/lib/game/crossword-packs';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLocalizedPath, COMMON_UI, type Locale } from '@/lib/i18n/ui';
+import { catalog, entryPath } from '@/lib/seo/routes';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+import { siteConfig } from '@/config/site';
+import LocalProgress from '../ui/LocalProgress.svelte';
+import Breadcrumbs from '../seo/Breadcrumbs.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = COMMON_UI[locale];
+const vi = locale === 'vi';
+const title = vi
+  ? 'Tiến trình giải đố và sao lưu trên thiết bị'
+  : 'My puzzle progress: local scores and backups';
+const description = vi
+  ? 'Xem điểm cao nhất, chuỗi ngày luyện tập và hoạt động trong 30 ngày qua. Sao lưu hoặc khôi phục tiến trình ngay trên trình duyệt, không cần đăng nhập.'
+  : 'Review your local scores, best results and last 30 days of puzzle activity. Back up or restore your progress on this device without an account.';
+const canonicalPath = getLocalizedPath('progress', locale);
+const crumbs = [
+  { name: ui.home, url: siteConfig.siteUrl + getLocalizedPath('/', locale) },
+  { name: ui.progress, url: siteConfig.siteUrl + canonicalPath },
+];
+const { games } = await catalog(locale);
+const labels: Record<string, { label: string; path: string }> = {};
+for (const g of games) {
+  const { slug, shortName } = g.data;
+  const path = entryPath(g);
+  labels[slug] = { label: shortName, path };
+  if (g.data.category === 'crossword') {
+    const editions = getCrosswordPack(slug, locale);
+    editions.forEach((p, i) => {
+      labels[p.id.replace(/-(en|vi)$/, '')] = {
+        label: `${shortName} · ${p.title}`,
+        path: `${path}?edition=${i + 1}`,
+      };
+    });
+    labels[previousCrossword[editions[0].style]] = {
+      label: `${shortName} · ${vi ? 'Bản cũ' : 'Archive'}`,
+      path: `${path}?edition=archive`,
+    };
+  }
+  if (slug === 'sudoku' || slug === 'jigsaw-sudoku') {
+    labels[`${slug}-6x6`] = { label: `${shortName} 6×6`, path: `${path}?preset=6x6` };
+  }
+}
+---
+
+<BaseLayout
+  {title}
+  {description}
+  {canonicalPath}
+  {locale}
+  noindex
+  schemas={[buildBreadcrumbSchema(crumbs)]}
+>
+  <div class="progress-wrap">
+    <Breadcrumbs items={crumbs} {locale} />
+    <h1>{ui.progress}</h1>
+    <p>
+      {vi
+        ? 'Điểm số và lịch luyện tập chỉ lưu trên thiết bị này.'
+        : 'Scores and practice history are saved only in this browser.'}
+    </p>
+    <LocalProgress client:load {locale} games={labels} />
+  </div>
+</BaseLayout>
+<style>
+  .progress-wrap {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  p {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    margin-top: 11px;
+  }
+</style>

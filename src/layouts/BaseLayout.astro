@@ -1,0 +1,73 @@
+---
+import { mark } from '@/assets/brand';
+import '@/styles/global.css';
+import { pageMeta, type SEOProps } from '@/lib/seo/page';
+import { COMMON_UI, SITE_NAME } from '@/lib/i18n/ui';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+type Props = SEOProps;
+const { title, description, canonicalPath, canonical, locale, alternates, ogImage, noindex, schemas } =
+  pageMeta(Astro.props, Astro.site!);
+---
+
+<!doctype html>
+<html lang={locale} data-senior-mode="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('pm_v1_senior_mode') === 'true')
+          document.documentElement.setAttribute('data-senior-mode', 'true');
+      } catch {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" type="image/svg+xml" href={mark} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {Object.entries(alternates).map(([lang, href]) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:type"
+      content={schemas.some((schema) => schema['@type'] === 'Article') ? 'article' : 'website'}
+    />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'vi_VN'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemas.map((schema) => (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+      />
+    ))}
+  </head>
+  <body>
+    <a class="skip sr-only focus:not-sr-only" href="#main">
+      {COMMON_UI[locale].main}
+    </a>
+    <Header {locale} {canonicalPath} />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <Footer {locale} />
+  </body>
+</html>
+<style>
+  .skip:focus {
+    position: fixed;
+    left: 8px;
+    top: 8px;
+    z-index: 100;
+    background: var(--bg-surface);
+    padding: 12px;
+    border-radius: 10px;
+  }
+</style>

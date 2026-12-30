@@ -1,0 +1,177 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
+import RelatedGames from './RelatedGames.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { catalog, entryPath, selectGames, type Guide } from '@/lib/seo/routes';
+import { guideArt } from '@/lib/seo/guide-art';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/seo/schema';
+import { COMMON_UI, getLocalizedPath, SITE_NAME } from '@/lib/i18n/ui';
+interface Props {
+  entry: Guide;
+}
+const { entry } = Astro.props;
+const { locale, title, description, h1, faqs, updatedAt, tldr, slug, readingTimeMin } = entry.data;
+const ui = COMMON_UI[locale];
+const vi = locale === 'vi';
+const { games } = await catalog(locale);
+const { Content } = await render(entry);
+const canonicalPath = entryPath(entry);
+const origin = Astro.site!.origin;
+const url = origin + canonicalPath;
+const crumbs = [
+  { name: ui.home, url: origin + getLocalizedPath('/', locale) },
+  { name: ui.nav.guides, url: origin + getLocalizedPath('/guides/', locale) },
+  { name: h1, url },
+];
+const article = {
+  ...buildArticleSchema({
+    headline: h1,
+    description,
+    url,
+    dateModified: updatedAt,
+    locale,
+    siteName: SITE_NAME,
+  }),
+  image: origin + guideArt(slug),
+  isAccessibleForFree: true,
+};
+const date = new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(updatedAt));
+---
+
+<BaseLayout
+  {title}
+  {description}
+  {locale}
+  {canonicalPath}
+  schemas={[buildBreadcrumbSchema(crumbs), article, buildFaqSchema(faqs)]}
+>
+  <div class="article-wrap">
+    <Breadcrumbs {locale} items={crumbs} />
+    <article>
+      <div class="article-intro">
+        <div class="intro-text">
+          <span class="eyebrow">
+            {ui.guides} · {readingTimeMin} {ui.minutes}
+          </span>
+          <h1>{h1}</h1>
+          <div class="byline">
+            <b>{SITE_NAME}</b> · {vi ? 'Cập nhật' : 'Updated'} <time datetime={updatedAt}>{date}</time>
+          </div>
+          {slug !== 'chunking' && (
+            <a class="text-link" href="#practice">
+              {vi ? 'Đến bài thực hành' : 'Jump to the interactive lab'} ↓
+            </a>
+          )}
+        </div>
+        <img src={guideArt(slug)} alt="" width="410" height="346" fetchpriority="high" />
+      </div>
+      <div class="prose guide-text">
+        <section class="answer frame" aria-labelledby="answer-heading">
+          <h2 id="answer-heading">{vi ? 'Trả lời nhanh' : 'Quick answer'}</h2>
+          <p>{tldr}</p>
+        </section>
+        <Content />
+        <Faq {locale} {faqs} />
+      </div>
+    </article>
+  </div>
+  <RelatedGames {locale} games={selectGames(games, entry.data.relatedGameSlugs)} />
+</BaseLayout>
+<style>
+  .article-wrap {
+    max-width: 1000px;
+    margin: auto;
+  }
+  .article-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 30%);
+    gap: 5%;
+    align-items: center;
+    margin-block: 32px 42px;
+  }
+  .intro-text {
+    min-width: 0;
+  }
+  h1 {
+    margin: 14px 0 18px;
+    line-height: 1.16;
+    letter-spacing: -0.047em;
+    font-size: clamp(2.1rem, 3.55vw, 3.15rem);
+  }
+  .byline {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .byline b {
+    color: var(--ink-primary);
+  }
+  .text-link {
+    margin-top: 9px;
+  }
+  .article-intro img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  .guide-text {
+    max-width: min(100%, 68ch);
+    margin-top: 0;
+  }
+  .answer {
+    background: var(--panel);
+    padding: 23px 28px;
+    margin-bottom: 29px;
+    box-shadow: none;
+  }
+  h2#answer-heading {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+    letter-spacing: -0.025em;
+  }
+  .answer p {
+    margin: 0;
+    color: var(--ink-primary);
+    line-height: 1.75;
+  }
+  .guide-text :global(a:not(.primary)) {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 760px) {
+    .article-intro {
+      grid-template-columns: 1fr;
+      position: relative;
+      gap: 0;
+      margin: 1.3rem 0 1.6rem;
+      padding-top: 14px;
+    }
+    .article-intro img {
+      position: absolute;
+      right: 0;
+      top: -15px;
+      width: 75px;
+    }
+    .eyebrow {
+      display: block;
+      max-width: calc(100% - 80px);
+      min-height: 36px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 7vw, 2.45rem);
+      margin: 10px 0 12px;
+    }
+    .answer {
+      padding: 18px 20px;
+    }
+    .byline {
+      font-size: 0.89rem;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import { siteConfig } from '../../config/site';
+import type { Locale } from '@/lib/i18n/ui';
+import Icon from '../Icon.astro';
+interface Props {
+  locale: Locale;
+  gameId: string;
+}
+const { locale, gameId } = Astro.props;
+const vi = locale === 'vi';
+const words = vi
+  ? ['Trăng', 'Thuyền', 'Sen', 'Táo', 'Lá', 'Chim']
+  : ['Moon', 'Boat', 'Lotus', 'Apple', 'Leaf', 'Bird'];
+---
+
+<button type="button" id="print-deck" class="secondary" data-locale={locale} data-game={gameId}>
+  <Icon name="print" />
+  {vi ? 'In bộ thẻ chữ lớn' : 'Print large-text deck'}
+</button>
+<div class="print-deck" aria-hidden="true">
+  <h2>
+    {siteConfig.brandName} · {vi ? 'Tìm cặp từ giống nhau' : 'Word matching'}
+  </h2>
+  <p>
+    {vi
+      ? 'Cắt theo đường kẻ, xáo bài và úp thẻ. Lật hai thẻ mỗi lượt, giữ lại nếu chúng giống nhau. Tìm đủ sáu cặp.'
+      : 'Cut on the lines, shuffle, and place the cards face down. Turn over two cards at a time. Keep the matching cards and turn the others back over. Find all six pairs.'}
+  </p>
+  <div class="deck-grid">
+    {[...words, ...words].map((word) => (
+      <div class="print-card">{word}</div>
+    ))}
+  </div>
+</div>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#print-deck');
+  button?.addEventListener('click', () => {
+    document.body.classList.add('printing-deck');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing-deck'));
+</script>
+<style is:global>
+  .print-deck {
+    display: none;
+  }
+  @media print {
+    body.printing-deck main *:not(:has(.print-deck), .print-deck, .print-deck *) {
+      display: none !important;
+    }
+    body.printing-deck main :has(.print-deck) {
+      display: contents !important;
+    }
+    body.printing-deck .print-deck {
+      display: block !important;
+      font: 14pt/1.4 var(--font-body);
+    }
+    .print-deck p {
+      margin: 6mm 0;
+    }
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .print-card {
+      display: grid;
+      place-items: center;
+      min-height: 42mm;
+      font-size: 23pt;
+      font-weight: 700;
+    }
+  }
+</style>

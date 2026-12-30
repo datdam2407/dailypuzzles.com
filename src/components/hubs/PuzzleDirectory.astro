@@ -1,0 +1,121 @@
+---
+import { entryPath, selectGames, type Puzzle } from '@/lib/seo/routes';
+import { getLocalizedPath, type Locale } from '@/lib/i18n/ui';
+import GameIcon from '../ui/GameIcon.astro';
+import Icon from '../Icon.astro';
+interface Props {
+  games: Puzzle[];
+  locale: Locale;
+}
+const { games, locale } = Astro.props;
+const vi = locale === 'vi';
+const crosswords = games.filter((g) => g.data.hub === 'crosswords');
+const puzzles = selectGames(games, [
+  'word-search',
+  'trivia-quiz',
+  'wheel-words',
+  'code-cracker',
+  'sudoku',
+  'killer-sudoku',
+  'jigsaw-sudoku',
+  'crypto-quiz',
+]);
+const collections = [
+  { label: vi ? 'Bảy kiểu ô chữ' : 'Seven crossword styles', hub: 'crosswords', items: crosswords },
+  {
+    label: vi ? 'Trò chơi chữ, số và đố vui' : 'Words, numbers & trivia',
+    hub: 'puzzles',
+    items: puzzles,
+  },
+];
+---
+
+<div class="directory section-gap">
+  {collections.map(({ label, items, hub }) => (
+    <section class="index frame" aria-label={label}>
+      <h2>
+        <a href={getLocalizedPath(hub, locale)}>
+          {label}
+          <Icon name="arrow" size={20} />
+        </a>
+      </h2>
+      <div class="links">
+        {items.map((game) => (
+          <a href={entryPath(game)}>
+            <GameIcon size={36} slug={game.data.slug} />
+            <span>{game.data.shortName}</span>
+          </a>
+        ))}
+        {hub === 'crosswords' && (
+          <a class="kids" href={getLocalizedPath('kids', locale)}>
+            <GameIcon size={36} slug="kids" />
+            <span>{vi ? 'Câu đố cho trẻ em' : 'Puzzles for kids'}</span>
+          </a>
+        )}
+      </div>
+    </section>
+  ))}
+</div>
+<style>
+  .directory,
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .index {
+    padding: clamp(16px, 2vw, 26px);
+  }
+  h2 {
+    font-size: 1.4rem;
+  }
+  h2 a {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h2 :global(svg) {
+    color: var(--accent);
+    flex: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+  }
+  .links {
+    margin-top: 14px;
+    gap: 0 22px;
+  }
+  .links a {
+    font-weight: 670;
+    font-size: 0.95rem;
+    border-top: 1px solid var(--edge);
+    line-height: 1.38;
+    padding: 10px 0;
+  }
+  .links a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .kids {
+    color: var(--accent);
+  }
+  @media (max-width: 1060px) {
+    .directory {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 550px) {
+    .links {
+      grid-template-columns: 1fr;
+    }
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>

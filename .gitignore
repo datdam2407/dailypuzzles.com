@@ -1,0 +1,48 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+.wrangler/
+.dev.vars*
+.env.*
+coverage/
+.cloudflare/
+
+# Local configuration and working documents
+.agents/
+AGENTS.md
+.vscode/
+.gemini
+*.log
+*.pem
+*.key
+*.p12
+*.zip
+*.csv
+*.xlsx
+*.pdf
+*.docx
+reports/
+backups/
+marketing/

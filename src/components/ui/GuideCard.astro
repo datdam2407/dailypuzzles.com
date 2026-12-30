@@ -1,0 +1,82 @@
+---
+import { entryPath, type Guide } from '@/lib/seo/routes';
+import { COMMON_UI } from '@/lib/i18n/ui';
+import Icon from '../Icon.astro';
+import { guideArt } from '@/lib/seo/guide-art';
+interface Props {
+  guide: Guide;
+}
+const { guide } = Astro.props;
+const { data } = guide;
+const ui = COMMON_UI[data.locale];
+---
+
+<a href={entryPath(guide)} class="frame guide">
+  <div class="art">
+    <img src={guideArt(data.slug)} alt="" width="410" height="346" loading="lazy" />
+  </div>
+  <div class="info">
+    <Icon name="book" size={24} /> {data.readingTimeMin} {ui.minutes} ·{' '}
+    {data.locale === 'vi' ? 'Có bài tập' : 'Interactive practice'}
+  </div>
+  <h3>{data.h1}</h3>
+  <p>{data.description}</p>
+  <span class="text-link">
+    {ui.read}
+    <Icon name="arrow" />
+  </span>
+</a>
+<style>
+  .art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border-radius: 14px;
+    padding: 12px;
+    background: var(--bg-subtle);
+  }
+  .art img {
+    height: 128px;
+    width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.2s;
+  }
+  .guide:hover img {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+  .guide {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 13px;
+    padding: 21px;
+    min-height: 100%;
+    background: var(--bg-surface);
+    transition: box-shadow 0.2s;
+  }
+  .guide:hover {
+    box-shadow: 0 6px 20px #1e335016;
+  }
+  .guide:hover h3 {
+    color: var(--accent);
+  }
+  .info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  h3 {
+    font-size: 1.4rem;
+  }
+  p {
+    max-width: 70ch;
+    color: var(--ink-secondary);
+  }
+  .text-link {
+    margin-top: auto;
+  }
+</style>

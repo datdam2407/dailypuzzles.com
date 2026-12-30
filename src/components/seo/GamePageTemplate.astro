@@ -1,0 +1,279 @@
+---
+import { COMMON_UI, getLocalizedPath } from '@/lib/i18n/ui';
+import { entryPath, type Game } from '@/lib/seo/routes';
+import { buildBreadcrumbSchema, buildFaqSchema, buildGameSchema } from '@/lib/seo/schema';
+import { parseGameId } from '@/lib/game/rounds';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MemoryGame from '../games/MemoryGame.svelte';
+import DailyChallengeGame from '../games/DailyChallengeGame.svelte';
+import NumberMemoryGame from '../games/NumberMemoryGame.svelte';
+import SequenceMemoryGame from '../games/SequenceMemoryGame.svelte';
+import DualNBackGame from '../games/DualNBackGame.svelte';
+import MatchingSeniorsGame from '../games/MatchingSeniorsGame.svelte';
+import ChimpTestGame from '../games/ChimpTestGame.svelte';
+import { previousCrossword } from '@/config/crossword-links';
+import type { CrosswordPuzzle } from '@/lib/game/crossword';
+import CrosswordGame from '../games/CrosswordGame.svelte';
+import SudokuGame from '../games/SudokuGame.svelte';
+import WordSearchGame from '../games/WordSearchGame.svelte';
+import TriviaQuizGame from '../games/TriviaQuizGame.svelte';
+import WheelWordsGame from '../games/WheelWordsGame.svelte';
+import CodeCrackerGame from '../games/CodeCrackerGame.svelte';
+import CryptoQuizGame from '../games/CryptoQuizGame.svelte';
+import QuickPuzzleGame from '../games/QuickPuzzleGame.svelte';
+import StreakDisplay from '../ui/StreakDisplay.svelte';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Faq from './Faq.astro';
+import RelatedGames from './RelatedGames.astro';
+import PracticeKit from './PracticeKit.astro';
+interface Props {
+  game: Game;
+  related: Game[];
+  crosswordPack?: CrosswordPuzzle[];
+}
+const { game, related, crosswordPack } = Astro.props;
+if (game.data.category === 'crossword' && !crosswordPack?.length)
+  throw new Error('Missing crossword pack');
+const {
+  title,
+  description,
+  locale,
+  hub,
+  h1,
+  badges,
+  shortName,
+  slug,
+  tldr,
+  howToSteps,
+  shortcuts,
+  strategyTips,
+  category,
+  benchmarks,
+  faqs,
+} = game.data;
+const ui = COMMON_UI[locale];
+const vi = locale === 'vi';
+const daily = hub === 'daily';
+const ranked = daily || ['number-memory', 'sequence-memory', 'chimp-test'].includes(slug);
+const canonicalPath = entryPath(game);
+const site = Astro.site!.origin;
+const url = site + canonicalPath;
+const crumbs = [
+  { name: ui.home, url: site + getLocalizedPath('/', locale) },
+  ...(!daily ? [{ name: ui.nav[hub], url: site + getLocalizedPath(hub, locale) }] : []),
+  { name: shortName, url },
+];
+const schemas = [
+  buildBreadcrumbSchema(crumbs),
+  buildGameSchema({ name: h1, description, url, locale, isFree: true }),
+  buildFaqSchema(faqs),
+];
+---
+
+<BaseLayout
+  {title}
+  {description}
+  {locale}
+  {canonicalPath}
+  {schemas}
+  ogImage={daily ? '/og-default.svg' : undefined}
+>
+  <div class="play-area">
+    <Breadcrumbs {locale} items={crumbs} />
+    <div class:list={['heading', { 'daily-heading': daily }]}>
+      <h1>{h1}</h1>
+      <div class="badges">
+        {badges.map((badge) => (
+          <span class="tag strong">{ui.badges[badge]}</span>
+        ))}
+      </div>
+      {daily && <StreakDisplay {locale} client:load />}
+    </div>
+    <p class="short">{tldr}</p>
+    <noscript>
+      <p>
+        {vi
+          ? 'Bật JavaScript để chơi trên trang này. Bạn vẫn có thể đọc hướng dẫn bên dưới.'
+          : 'Enable JavaScript to play here. The instructions below are available without it.'}
+      </p>
+      <style is:inline>
+        #play {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <div
+      id="play"
+      class:list={[
+        'min-h-[500px] md:min-h-[520px]',
+        {
+          'no-print':
+            category !== 'sudoku' &&
+            !crosswordPack &&
+            !['word-search', 'matching-for-seniors'].includes(slug),
+        },
+      ]}
+    >
+      {slug === 'word-search' ? (
+        <WordSearchGame client:load {locale} {url} mode="daily" name={shortName} />
+      ) : slug === 'trivia-quiz' ? (
+        <TriviaQuizGame client:load {locale} {url} mode="daily" name={shortName} />
+      ) : slug === 'wheel-words' ? (
+        <WheelWordsGame client:load {locale} {url} mode="daily" name={shortName} />
+      ) : slug === 'code-cracker' ? (
+        <CodeCrackerGame client:load {locale} {url} mode="daily" name={shortName} />
+      ) : slug === 'crypto-quiz' ? (
+        <CryptoQuizGame client:load {locale} {url} mode="daily" name={shortName} />
+      ) : crosswordPack ? (
+        <CrosswordGame
+          client:load
+          puzzles={crosswordPack}
+          legacySlug={previousCrossword[crosswordPack[0].style]}
+          name={shortName}
+        />
+      ) : category === 'sudoku' ? (
+        <SudokuGame client:load {slug} {locale} name={shortName} />
+      ) : category === 'word' || category === 'trivia' ? (
+        <QuickPuzzleGame client:load {slug} {locale} name={shortName} />
+      ) : daily ? (
+        <DailyChallengeGame client:load {locale} {url} mode="daily" />
+      ) : slug === 'chimp-test' ? (
+        <ChimpTestGame client:load {locale} {url} mode="unlimited" name={shortName} />
+      ) : slug === 'number-memory' ? (
+        <NumberMemoryGame client:load {locale} {url} mode="unlimited" name={shortName} />
+      ) : slug === 'sequence-memory' ? (
+        <SequenceMemoryGame client:load {locale} {url} mode="unlimited" name={shortName} />
+      ) : slug === 'dual-n-back' ? (
+        <DualNBackGame client:load {locale} {url} mode="unlimited" name={shortName} />
+      ) : slug === 'matching-for-seniors' ? (
+        <MatchingSeniorsGame client:load {locale} {url} mode="unlimited" name={shortName} />
+      ) : (
+        <MemoryGame
+          client:load
+          gameId={parseGameId(slug)}
+          {locale}
+          name={shortName}
+          {url}
+          mode="unlimited"
+        />
+      )}
+    </div>
+  </div>
+  <article class="prose">
+    <h2>{ui.how}</h2>
+    <ol>
+      {howToSteps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+    <h2 id="keys">{ui.keys}</h2>
+    <table aria-labelledby="keys">
+      <thead>
+        <tr>
+          <th scope="col">{vi ? 'Phím' : 'Key'}</th>
+          <th scope="col">{vi ? 'Thao tác' : 'Action'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {shortcuts.map(({ key, action }) => (
+          <tr>
+            <th scope="row">
+              <kbd>{key}</kbd>
+            </th>
+            <td>{action}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h2>{vi ? 'Chiến thuật và quy tắc' : 'Strategy and rules'}</h2>
+    <p>{strategyTips}</p>
+    {benchmarks && (
+      <>
+        <h2 id="benchmark">{ui.benchmarks}</h2>
+        <table aria-labelledby="benchmark" aria-describedby="benchmark-note">
+          <thead>
+            <tr>
+              <th scope="col">{vi ? 'Điểm' : 'Score'}</th>
+              {ranked && <th scope="col">{vi ? 'Phân vị' : 'Percentile'}</th>}
+              <th scope="col">
+                {daily
+                  ? vi
+                    ? 'Hạng và tuổi trí nhớ'
+                    : 'Tier and Memory Age'
+                  : vi
+                    ? 'Gợi ý luyện tập'
+                    : 'Practice focus'}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {benchmarks.map((row) => (
+              <tr>
+                <th scope="row">{row.level}</th>
+                {ranked && <td>{row.percentile}</td>}
+                <td>
+                  <strong>{row.label}.</strong> {row.interpretation}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p id="benchmark-note">
+          {vi
+            ? 'Các mốc này chỉ để luyện tập, không phải chuẩn đánh giá dân số hay chẩn đoán y khoa.'
+            : 'These are practice ranges, not population norms or a clinical assessment.'}
+        </p>
+      </>
+    )}
+    <slot name="article" />
+    <Faq {locale} {faqs} />
+  </article>
+  <RelatedGames {locale} games={related} />
+  {category === 'memory' && <PracticeKit {locale} gameId={slug} />}
+</BaseLayout>
+<style>
+  #play {
+    min-height: 500px;
+  }
+  .play-area {
+    max-width: 1000px;
+    margin: auto;
+  }
+  .heading,
+  .badges {
+    display: flex;
+    gap: 12px 19px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badges {
+    gap: 8px;
+  }
+  .heading h1 {
+    font-size: clamp(1.85rem, 3.1vw, 2.6rem);
+  }
+  /* Allow room for translated badges without pushing the streak onto a line of its own. */
+  :global(html:lang(vi)) .daily-heading h1 {
+    font-size: clamp(1.85rem, 2.5vw, 2.12rem);
+  }
+  @media (max-width: 1120px) {
+    .daily-heading h1 {
+      flex-basis: 100%;
+    }
+  }
+  :global(html[data-senior-mode='true']) .daily-heading h1 {
+    flex-basis: 100%;
+  }
+  .heading :global(.streak) {
+    margin-inline-start: auto;
+  }
+  .short {
+    font-size: 1.05rem;
+    color: var(--ink-secondary);
+    margin: 12px 0 22px;
+  }
+  #benchmark-note {
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+  }
+</style>

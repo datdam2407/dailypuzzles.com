@@ -1,0 +1,21 @@
+---
+import { COMMON_UI, type Locale } from '@/lib/i18n/ui';
+import { type Game } from '@/lib/seo/routes';
+import GameCard from '../ui/GameCard.astro';
+interface Props {
+  locale: Locale;
+  games: Game[];
+}
+const { locale, games } = Astro.props;
+---
+
+<section class="section-gap" aria-labelledby="related-title">
+  <h2 id="related-title" class="section-heading">
+    {COMMON_UI[locale].related}
+  </h2>
+  <div class="catalog-grid">
+    {games.map((game) => (
+      <GameCard {game} />
+    ))}
+  </div>
+</section>
